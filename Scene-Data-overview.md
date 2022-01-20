@@ -1,3 +1,6 @@
+\## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor.   
+ 
+
 How we make and get scenes.
 
 ### Note on PBRT Coordinate frames
