@@ -5,7 +5,7 @@ The installation on Linux and Macs is fairly similar. There are signifcant diffe
 
 In particular, for Windows Users: A number of the Linux commands on this page require su permission, so if you get a permission error, try them with sudo. Similarly, some of the Windows commands that install software require elevated permissions. In that case you'll either need an elevated Command Prompt or if you are running within Visual Studio, you will need to run it as Administrator (which makes the terminal windows you launch admin-capable).
 
-### Here we go
+### Required
 
 To get ready for ISET3D-V4 you need three things.  
 
