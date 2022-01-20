@@ -1,3 +1,6 @@
+## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor. 
+
+
 * To get started with iset3d make sure that you've cloned the repos for **iset3d** and **isetcam** and added the contents to your Matlab path. 
 * You should keep your project in a separate directory (and if you use git for it, a separate repository). 
 * **iset3d* is designed to:
