@@ -1,11 +1,11 @@
 
-**Beginning January 15, 2022, our lab has stopped development of ISET3d and moved to ISET3d-V4**
+**Beginning January 15, 2022, ISET3d development has moved to ISET3d-V4**
 
-We will be developing only the newer (V4) repository. We plan to move the relevant portions of these wiki pages over and renaming this repository as ISET3d-V3.
+We will be developing only the newer (V4) repository. Currently the Wiki pages are mostly a clone of the v3 versions, so they have a lot of old information, but we're working on bringing them up to date. Please feel free to chip in.
 
 ***
 
-The **ISET3d** repository is an imaging toolbox that contains code allowing Matlab users to render PBRT files into **ISETCam** (or **ISETBio**) scenes and optical images.  As an example here is a synthetic image rendered using ISET3d:
+The **ISET3d (v4)** repository is an imaging toolbox that contains code allowing Matlab users to render PBRT files into **ISETCam** (or **ISETBio**) scenes and optical images.  As an example here is a synthetic image rendered using ISET3d:
 
 <p align="center">
 <img src="https://github.com/isetcam/iset3d/wiki/images/drivingScene.png" width="500" height="281">
@@ -24,7 +24,7 @@ We assume that **ISET3d** will be used as a toolbox (library) after being placed
 
 ## Docker
 
-While ISET3d relies on pbrt for rendering, more broadly it assumes that you have docker running and uses pre-built docker images that encapsulate pbrt. For ISET3d-v3, those images are fairly simple, but for v4 they contain a number of other important libraries.
+ISET3d-v4 relies on pbrt for rendering, encapsulated in a Docker image that can be launched as a container. pbrt-v4 can run on some GPUs, but that requires an image generated for a specific Nvidia GPU architecture (e.g. Pascal, Turing, Volta, or Ampere).
 
 ## Workflow
 
