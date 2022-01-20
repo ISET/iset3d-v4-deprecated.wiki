@@ -1,3 +1,5 @@
+## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor. 
+
 ## Relevant tutorials
 
 * [**t_camera.mlx**](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/camera/t_camera.html)
