@@ -1,4 +1,6 @@
 
+(BW thinks this can be simplified.  Need to discuss with Zhenyi and Dave).
+
 ### Operating systems
 
 The installation on Linux and Macs is fairly similar. There are signifcant differences with Windows (see the inserted notes) throughout.  At some point we will separate out the install instructions by OS type.
