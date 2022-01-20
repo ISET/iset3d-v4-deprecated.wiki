@@ -1,6 +1,9 @@
-## Controlling the scene lighting 
+## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor.   
+ 
 
-Light sources are essential in the scene.  They are managed by a separate slot in the recipe, and there are special methods for creating, adding, deleting, and modifying lights.
+## Controlling the scene lighting
+
+Light sources are essential in the scene. They are managed by a separate slot in the recipe, and there are special methods for creating, adding, deleting, and modifying lights.
 
 If you already have a recipe, you may need a few simple utilities
 
@@ -16,6 +19,7 @@ piLightCreate('list env lights');     % Lists the EXR files we have for environm
 ## Create
 
 ### Environment (skymaps)
+
 Environmental lights (meaning they surround the whole scene and are far away) are an important class.
 
 ### Spot lights
@@ -23,8 +27,3 @@ Environmental lights (meaning they surround the whole scene and are far away) ar
 ## Add a light to a recipe
 
 ## Modify light properties
-
-
-
- 
-
