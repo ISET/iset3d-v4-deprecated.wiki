@@ -36,7 +36,7 @@ When the recipe specifies pinhole optics, piRender returns the spectral radiance
 
 ## Relevant tutorials
 
-* [**t_piIntro.mlx**](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro.html) - Illustrates the basics of ISET3d.
+* [**t_piIntro.mlx**] https://github.com/ISET/iset3d-v4/blob/main/tutorials/V4/introduction/t_piIntro_pbrtv4.m
 
 ## Naming Convention
 
@@ -48,5 +48,6 @@ We use the prefix pi<X> for functions in this repository. The two letters refer 
 * April 2021 - We reorganized the representation of graphics assets (objects and transformations) into a tree.
 * October 2021 - Led by Zhenyi Liu, we are moving from PBRT V3 to PBRT V4. We have a working version of that implementation;  our current research still uses V3. 
 * December, 2021 - We are working on remote rendering support using Nvidia GPUs and PBRT V4. Currently this work in progress is in the dockerDev branch of ISET3d-v4
+* January, 2022 - Our default has been moved to pbrt v4. It can now be run locally or remotely, and on either a CPU or a Compute Capability 6 or better Nvidia GPU -- IF you have a Docker image built for that architecture.
 
 
