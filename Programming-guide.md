@@ -1,9 +1,9 @@
 ## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor. 
 
 
-* To get started with iset3d make sure that you've cloned the repos for **iset3d** and **isetcam** and added the contents to your Matlab path. 
+* To get started with iset3d make sure that you've cloned the repos for **iset3d-v4** and **isetcam** and added the contents to your Matlab path. 
 * You should keep your project in a separate directory (and if you use git for it, a separate repository). 
-* **iset3d* is designed to:
+* **iset3d (v4) * is designed to:
 -- Provide functionality for converting from PBRT scene files to ISET data, and 
 -- Contain clearly-written code, so that the scientific or engineering ideas are transparent to users (especially Stanford students!).  
 -- Efficiency is valuable, but a secondary concern.
