@@ -68,9 +68,18 @@ To install this version of openexr on a Mac, you can
 ```
 **Windows Users**: Since Matlab itself is running under Windows, you need to download and build OpenEXR for Windows -- using a Windows C+ toolchain like the version in Visual Studio Community (or Pro) Editions, or another one you download. In principle, the basic steps are the same as for Mac/Linux, but you may also need to install both ZLib and Boost that are not distributed by default. However, because this is seriously-fraught with peril, we have made the Matlab bindings for OpenEXR (which include the OpenEXR libraries) part of this repo (the .mexw64 files in external\openexr). 
 
+# Optional 
+
+### ISETLens
+The [ISETLens](https://github.com/ISET/isetlens/wiki) toolbox is used from time-to-time in ISET3d to visualize and edit lenses. The toolbox is not used often or required for most things. But it is often useful for understanding.
+
+### Lightfield Toolbox
+
+Donald Dansereau has written a very useful [Lightfield Toolbox for Matlab](https://github.com/doda42/LFToolbox).  We are organizing our data to take advantage of Donald's work, and we typically clone his repository into the external/ directory.  We suggest that you use Donald's directory rather than the one placed on github by [Hazirbas](https://github.com/hazirbas).
+
 
 ***
-DEPRECATED
+# DEPRECATED - the old ISET3d page (which still exists in ISET3d wiki)
 
 The **ISET3d** toolbox dependencies are described here.  
 
@@ -102,12 +111,4 @@ We use **ISET3d** with **ISETCam** (for engineers working with cameras) or **ISE
 
 ISET3d will not run when both are on your path. You can determine which is on your path using the ISET3d routine _ieCamOrBio_.
 
-# Optional 
-
-### ISETLens
-The [ISETLens](https://github.com/ISET/isetlens/wiki) toolbox is used from time-to-time in ISET3d to visualize and edit lenses. The toolbox is not used often or required for most things. But it is often useful for understanding.
-
-### Lightfield Toolbox
-
-Donald Dansereau has written a very useful [Lightfield Toolbox for Matlab](https://github.com/doda42/LFToolbox).  We are organizing our data to take advantage of Donald's work, and we typically clone his repository into the external/ directory.  We suggest that you use Donald's directory rather than the one placed on github by [Hazirbas](https://github.com/hazirbas).
 
