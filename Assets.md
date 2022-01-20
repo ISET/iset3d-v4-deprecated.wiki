@@ -1,3 +1,5 @@
+## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor. 
+
 ## Relevant tutorials
 
 * [**t_assets.mlx**](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/assets/t_assets.html)
