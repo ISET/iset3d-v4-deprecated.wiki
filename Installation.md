@@ -1,19 +1,19 @@
 The **ISET3d** toolbox dependencies are described here.  
 
-NOTE: We have started development on [ISET3d-v4](ISET3d-V4) -- using PBRT-v4.  We expect to transition our mainline efforts around February, 2022.
+NOTE: We have started development on [ISET3d-v4](ISET3d-V4) -- using PBRT-v4.  It is now our default version. Some of the documentation here hasn't been updated yet.
 
 # Required 
 
 ### Matlab
 
-ISET3d relies on Matlab's image processing and signal processing toolboxes.  ISETBio and ISET3d-v4 will require the parallel computing toolbox.
+ISET3d relies on Matlab's image processing and signal processing toolboxes, as well as the parallel computing toolbox.
 
 ### Docker
 To render, you must be able to run Linux Docker containers on your computer. They can be run on Linux (of course) Mac, and Window using WSL2. On Windows, however there are some file path issues. We've addressed many of them, but there are still a few that can pop up.
 
 [Docker installation instructions are here](https://docs.docker.com/).
 
-The tutorial ISET3d scripts automatically pull the correct docker image, as long as you have Docker installed and running on your machine. We are now relying on PBRT version 3 as the default.  The Docker image that we use can be downloaded from dockerhub directly using the following command:
+The tutorial ISET3d-v4 scripts automatically pull the correct docker image, as long as you have Docker installed and running on your machine. We are now relying on PBRT version 3 as the default.  The Docker image that we use can be downloaded from dockerhub directly using the following command:
 
     docker pull vistalab/pbrt-v3-spectral
 
