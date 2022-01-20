@@ -1,3 +1,6 @@
+\## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor.   
+ 
+
 \[WORK IN PROGRESS, so this is just nooding\]
 
 Ray tracing describes how rays from a light source interact with the objects in a scene. There are important differences in these interactions that depend on the object's material - just consider the difference between glass, a mirror, and wood. Thus, the ray tracing software is guided by a model of the object's material.
