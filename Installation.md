@@ -21,9 +21,9 @@ ISET3d-v4 can make use of PBRT-v4's GPU support under certain conditions:
 
 2. You'll need to [make sure that there is an ISET3d-v4 Docker image for it](Docker-GPU)
 
-3. Follow the setup instructions here: 
+3. Follow the [setup instructions here](Remote-Rendering-with-PBRT-v4) 
 
-NOTE: This support is still quite new and has only been tested on a couple different GPUs. 
+NOTE: GPU support is still quite new and has only been tested on a couple different GPUs. 
 
 # Optional 
 
