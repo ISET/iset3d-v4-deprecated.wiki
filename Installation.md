@@ -13,7 +13,13 @@ To get ready for ISET3d-v4 you need three things.
 3. The Docker container. It should be pull automatically when needed, but just in case you can get also get it manually using:
     `docker pull camerasimulation/pbrt-v4-cpu`
 
-Then you should be able to pull this repo, add it to your MATLAB path, and begin working. Typically it is also used in conjunction with either ISETCam or ISETBio, which can also be cloned from the ISET area on github.
+Then you should be able to pull this repo, add it to your MATLAB path, and begin working. Typically it is also used in conjunction with either ISETCam or ISETBio.
+
+#### ISETCam or ISETBio
+We use ISET3d with ISETCam (for engineers working with cameras) or ISETBio (for scientists and engineers working with human vision).
+
+ISETCam is downloaded using: `git clone http://github.com/ISET/isetcam.git`
+ISETBio is downloaded using: `git clone https://github.com/isetbio/isetbio.git`
 
 ### Making use of GPU Support
 
