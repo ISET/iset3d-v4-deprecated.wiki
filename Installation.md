@@ -19,7 +19,7 @@ ISET3d-v4 can make use of PBRT-v4's GPU support under certain conditions:
 
 1. You'll need access to an Nvidia GPU with Compute Capability 6.0 or higher (local or remote)
 
-2. You'll need to make sure that there is an ISET3d-v4 Docker image for it [Docker-GPU]
+2. You'll need to [make sure that there is an ISET3d-v4 Docker image for it](Docker-GPU)
 
 3. Follow the setup instructions here: 
 
