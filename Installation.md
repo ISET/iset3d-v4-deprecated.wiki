@@ -6,12 +6,14 @@ ISET3D-v4 has been tested on Ubuntu/Linux, MacOS, and Windows 10 and 11.
 
 To get ready for ISET3d-v4 you need three things.  
 
-1. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows)
+1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
 
-2. The Docker container. It should be pull automatically when needed, but just in case you can get also get it manually using:
+2. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
+
+3. The Docker container. It should be pull automatically when needed, but just in case you can get also get it manually using:
     `docker pull camerasimulation/pbrt-v4-cpu`
 
-Then you should be able to pull this repo, add it to your MATLAB path, and begin working. 
+Then you should be able to pull this repo, add it to your MATLAB path, and begin working. Typically it is also used in conjunction with either ISETCam or ISETBio, which can also be cloned from the ISET area on github.
 
 ### Making use of GPU Support
 
