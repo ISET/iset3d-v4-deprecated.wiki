@@ -42,6 +42,7 @@
   * [Remote Rendering with PBRT-v4](Remote-Rendering-with-PBRT-v4)
   * [Dockerized PBRT as a Service](Dockerized-PBRT-as-a-Service)
   * [Building a pbrt v4 Docker Image for your GPU Architecture](Building-a-pbrt-v4-Docker-Image-for-your-GPU-Architecture)
+* [Validation script](Validation-Script)
 
 ***
 * [Notes](Notes)
