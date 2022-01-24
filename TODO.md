@@ -1,9 +1,13 @@
 ## General ISET3d-v4 action items
 
-*   EXR2BIN code for omni camera type
+*   lenstool or equivalent for v4
+*   Fixed? EXR2BIN code for omni camera type
 *   Sort out why depth doesn't always seem to work
 
 ## Remote rendering action items:
+
+*   Update GPU image on mux to package/current Nvidia & CUDA
+*   Install 2080 GPU(s) in mux & build appropriate Docker image
 
 ### PROGRESS/DONE:
 
