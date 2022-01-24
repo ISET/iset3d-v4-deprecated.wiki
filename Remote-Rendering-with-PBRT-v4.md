@@ -9,7 +9,7 @@ These notes explain how to configure your computer and Matlab environment to ren
 
 *   You need to know what the appropriate docker image is on the rendering server. That gets plugged in to the render settings.  For example, Vistalab users on the machine in our distinguished colleague's room has digitalprodev/pbrt-v4-gpu-ampere-mux.  This is shown in the example below
 
-"Help dockerWrapper" is one good place for making sure you have the right parameters.  We might shift to keeping the master in piRender.  The examples here are current as of December 17 2021.
+"Help dockerWrapper" is one good place for making sure you have the right parameters.  We might shift to keeping the master in piRender.  The examples here are current as of January 24th, 2022.
 
 If you get the parameters right, and the server is up and listening your renders should run there.
 
@@ -71,7 +71,7 @@ You will be asked for a password for that machine.  Ask Brian/Zheng/Dave for the
 This is a single docker command. The renderContext should be the same one that you set in setpref.
 
 ```
-docker context create --docker host=ssh://username@machineaddress renderContext
+docker context create --docker host=ssh://username@machineaddress <renderContext>
 ```
 
 ## Useful commands
@@ -97,7 +97,7 @@ ourDocker = dockerWrapper(renderPrefs{:});
 [status, result] = ourDocker.gpuStatus();
 ```
 
-There is also a class-level command to clean up the current remote docker context:
+There is also a class-level command to clean up the current remote docker context. You'll need to run it before changing your renderString preferences:
 ```
 dockerWrapper.reset();
 ```
@@ -105,3 +105,5 @@ dockerWrapper.reset();
 ## Usage Notes:
 
 You may need to copy scene components like material/texture files to the scene's directory. Otherwise ISET3d may simply put full local pathnames for them into the relevant .pbrt file, but pbrt running on the remote machine won't have them. Everything in the scene's directory is copied to the rendering server by the remote rendering code automatically.
+
+Also, while more than one client can render on a GPU at the same time, Nvidia GPUs don't page out memory for the non-running containers. So the total size (in GPU RAM) of the scenes being rendered can't exceed the size of the GPU's RAM. The nvidia-smi command will give you information about what is currently loaded and how much RAM it consumes.
