@@ -55,11 +55,11 @@ The four digits and 'ID' are the same as for branches. The object nodes have an 
 
     001_fordCar, 002_fordCar, 003_fordCar ...
 
-A **branch node** that transforms all of these parts might have the name 0012ID_fordCar_B.  This convention arises because of the way we are working with Blender.  
+Each one of these might have its own individual branch, 001_fordCar_B.  In addition there could well be a **branch node** that applies to all of these different objects. It would likely have the name XXXXID_fordCar_B.  
 
 Once you read assets into an ISET3d @recipe, it is possible to rename the object nodes.  You must preserve the ID, but you can change the (YYY_nodeName) part to be anything.
 
-Lights and marker nodes are also leaves of the three.  
+Lights and marker nodes are also leaves of the tree.  
 
 ## Node structs
 
