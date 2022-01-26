@@ -21,7 +21,7 @@ We are working on continuing to expand the range of PBRT scenes we are able to r
 
 ISET3d processing starts by reading a scene file (in text format) using **piRead**, returning a recipe (@Recipe) that contains the information needed to render the PBRT output files. ISET3d methods are then used to edit the recipe, including adjusting the rendering, geometry, material, and lighting parameters.
 
-The syntax of PBRT scenes is specified in the PBRT book. A simple PBRT scene file is **ISET3d/data/V3/sphere/sphere.pbrt**. 
+The syntax of PBRT scenes is specified in the PBRT book. A simple PBRT scene file is **ISET3d/data/V4/sphere/sphere.pbrt**. 
 
 ```
 # Example PBRT code
