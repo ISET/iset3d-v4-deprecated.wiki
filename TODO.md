@@ -2,6 +2,7 @@
 
 *   lenstool or equivalent for v4
 *   Fixed? EXR2BIN code for omni camera type
+*   rotation for skymap
 *   Sort out why depth doesn't always seem to work
 
 ## Remote rendering action items:
