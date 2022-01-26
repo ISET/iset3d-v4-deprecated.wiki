@@ -24,18 +24,28 @@ ISET3d processing starts by reading a scene file (in text format) using **piRead
 The syntax of PBRT scenes is specified in the PBRT book. A simple PBRT scene file is **ISET3d/data/V3/sphere/sphere.pbrt**. 
 
 ```
-# Exported by PBRT exporter for Cinema 4D 
-Transform [1.0 0.0 0.0 0  0.0 1.0 0.0 0  0.0 0.0 1.0 0  0.0 0.0 500.0 1]
-Camera "perspective" "float fov" [72.4573146388] "float focaldistance" [2000.0] "float lensradius" [0]
-Sampler "halton" "integer pixelsamples" [32]
-Film "image" "string filename" ["sphere.exr"] "integer xresolution" [1280] "integer yresolution" [720]
-Integrator "directlighting" "integer maxdepth" [5] "string strategy" "all"
+# Example PBRT code
+
+Transform [ 1 0 0 0 0 1 0 0 0 0 1 0 0 0 500 1  ]
+Camera "perspective"
+    "float lensradius" [ 0 ]
+    "float focaldistance" [ 2000 ]
+    "float fov" [ 72.45731 ]
+Sampler "halton"
+    "integer pixelsamples" [ 32 ]
+Film "rgb"
+    "integer yresolution" [ 720 ]
+    "integer xresolution" [ 1280 ]
+    "string filename" [ "sphere.exr" ]
+Integrator "path"
+    "integer maxdepth" [ 1 ]
+    "integer maxdepth" [ 5 ]
+
+
 WorldBegin
-	# Default Material
-	Material "uber" "rgb Kd" [0.100481509938 0.119280187622 0.139984897558] "float index" [1.333]
-	Include "sphere_materials.pbrt"
-	Include "sphere_geometry.pbrt"
-WorldEnd
+Include "sphere_materials.pbrt"
+Include "sphere_geometry.pbrt"
+
 ```
 
 This scene file contains information about the camera, rendering, and film. The file also Includes auxiliary files describing the assets (sphere_geometry), materials and textures (sphere_materials).  Sometimes there is an Include about lights.  The Include files contain information that can be very large (geometry) or information that applies to the whole scene (materials, textures, and lights).
