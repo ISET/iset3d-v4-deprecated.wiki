@@ -8,7 +8,11 @@ At present, the there are four 'renderType' values
 
     {'depth','mesh','material','coordinates'}
 
-In this case, the return is an image with numerical values of the metadata at each pixel. Example calls for the metadata types are
+In this case, the return is an image with numerical values of the metadata at each pixel. 
+
+**NOTE: With pbrt-v4, typically we are returned either a Scene or an OI, so the depthmap is a slot in the returned object (struct). Depth is mostly working, but mesh and material aren't implemented as of January 25, 2022.**
+
+Example calls for the metadata types are
 ```
 depthImage    = piRender(thisR,'renderType','depth'); % This just returns a 2D image
 meshImage     = piRender(thisR,'renderType','mesh'); % This just returns a 2D image
