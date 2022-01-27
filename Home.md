@@ -1,5 +1,5 @@
 
-**Beginning January 15, 2022, ISET3d development has moved to ISET3d-V4**
+**Beginning January 15, 2022, ISET3d development has moved to [ISET3d-v4](https://github.com/ISET/iset3d-v4/wiki)**
 
 We will be developing only the newer (V4) repository. Currently the Wiki pages are mostly a clone of the v3 versions, so they have a lot of old information, but we're working on bringing them up to date. Please feel free to chip in.
 
