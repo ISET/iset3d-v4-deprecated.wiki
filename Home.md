@@ -3,6 +3,8 @@
 
 We will be developing only the newer (V4) repository. Currently the Wiki pages are mostly a clone of the v3 versions, so they have a lot of old information, but we're working on bringing them up to date. Please feel free to chip in.
 
+NOTE: We are currently working actively on the 'dev' branch, so if you have an issue getting something to run using the master branch, it is worth doing a checkout of the dev branch to try it.
+
 ***
 
 The **ISET3d (v4)** repository is an imaging toolbox that contains code allowing Matlab users to render PBRT files into **ISETCam** (or **ISETBio**) scenes and optical images.  As an example here is a synthetic image rendered using ISET3d:
