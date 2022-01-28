@@ -4,6 +4,8 @@
 *   Fixed? EXR2BIN code for omni camera type
 *   rotation for skymap
 *   Sort out why depth doesn't always seem to work
+*   Some assets are generating faulty material files (unused Kd, for example)
+*   Not sure CA works?
 
 ## Remote rendering action items:
 
