@@ -19,7 +19,11 @@ piLightCreate('list env lights');     % Lists the EXR files we have for environm
 
 ### Environment (skymaps)
 
-Environmental lights (meaning they surround the whole scene and are far away) are an important class.
+Environmental lights (meaning they surround the whole scene and are far away) are an important class. You can create them by setting your own parameters or using the @Recipe.set('skymap') functionality, as demonstrated in: 
+
+```
+t_skymapDaylight.m
+```
 
 ### Spot lights
 
