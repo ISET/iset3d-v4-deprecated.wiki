@@ -8,7 +8,7 @@ If you already have a recipe, you may need a few simple utilities
 
 ```
 thisR.get('light print')              % List the lights
-thisR.set('lights','delete','all');   % Clear all the lights
+thisR.set('lights','all','delete');   % Clear all the lights
 thisR.get('light',idx);               % Return the light structure of a particular index
 thisR.get('light',lightName);         % If you know the name
 piLightCreate('help');                % Lists all the valid types of lights
