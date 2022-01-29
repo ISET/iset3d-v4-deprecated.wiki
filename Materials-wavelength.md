@@ -1,27 +1,39 @@
-There are many materials provided for you in ISET3D with various properties. Sometimes it can be difficult to visualize how changing a property will change your scene. Here we introduce you to 4 important materials (matte, uber, plastic, and glass) and explore their properties. Additionally, the two ways to change spectral properties of a material are shown: 
+There are many materials provided for you in ISET3D with various properties. Sometimes it can be difficult to visualize how changing a property will change your scene. Here we introduce you to several important materials and explore their properties. Additionally, the two ways to change spectral properties of a material are shown: 
+
 1. Assigning RGB values
 1. Assigning Spectral Reflectance Values
 
-This page uses images created in the tutorial [`t_materials_properties.m`](https://github.com/ISET/iset3d/blob/dev/tutorials/materials/t_materials_properties.m). More information about the properties each material type has can be found in the [`piMaterialCreate.m`](https://github.com/ISET/iset3d/blob/dev/utilities/material/piMaterialCreate.m) function. 
+This page uses images created in the tutorial [`t_materials_properties.m`](https://github.com/ISET/iset3d-v4/blob/dev/tutorials/materials/t_materials_properties.m). More information about the properties each material type has can be found in the [`piMaterialCreate.m`](https://github.com/ISET/iset3d-v4/blob/dev/utilities/material/piMaterialCreate.m) function. 
 
 > A video supplement to this page can be found [here](https://youtu.be/-nUJBhDSeSk). 
 
 ## Background Information
 ### Reflections
-Many of the materials used in ISET3D have properties determining their reflectivity. These properties could include one or more of the 4 basic categories of reflection: diffuse, glossy specular, perfect specular, and retro-reflective. Diffuse reflection on a surface represents the light that is reflected uniformly in all directions. Glossy specular surfaces scatter light at an angle that disperses in many directions. Perfect specular reflection is when the light is reflected at an angle in a small number of directions. Retro-reflective surfaces reflect the light back along the incident angle and scatter it in many directions. A visualization of these different surface reflections can be seen in Figure 1, taken from the [PBRT Textbook, Chapter 8](http://www.pbr-book.org/3ed-2018/Reflection_Models.html). A full description of the reflection models used in PBRT can be found there as well.
+Many of the materials used in ISET3D have properties determining their reflectivity. These properties could include one or more of the 4 basic categories of reflection: diffuse, glossy specular, perfect specular, and retro-reflective. 
+
+Diffuse reflection on a surface represents the light that is reflected uniformly in all directions. (Material type diffuse)
+
+Glossy specular surfaces scatter light at an angle that disperses in many directions. (Material type coateddiffuse)
+
+Perfect specular reflection is when the light is reflected at an angle in a small number of directions. (Material type conductor?)
+
+Retro-reflective surfaces reflect the light back along the incident angle and scatter it in many directions. 
+
+A visualization of these different surface reflections can be seen in Figure 1, taken from the [PBRT Textbook, Chapter 8](http://www.pbr-book.org/3ed-2018/Reflection_Models.html). A full description of the reflection models used in PBRT can be found there as well.
 
 <p align="center">
-<img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/reflection_models.PNG" width="60%" height="60%"> <br/> 
-Figure 1: Reflection Models: (a) diffuse, (b) glossy specular, (c) perfect specular, (d) retro-reflective
+<img src="https://github.com/isetcam/iset3d-v4/wiki/images/material/properties/reflection_models.PNG" width="60%" height="60%"> <br/> 
+Figure 1: Reflection Models: (a) diffuse, (b) glossy specular, (c) perfect specular, (d) retro- reflective
 </p>  
 
 ### Calculating Spectral Power Distributions
-Spectral power distributions (SPDs) are used to describe radiometric quantities such as radiance. They are a distribution function that represents the amount of light at each wavelength. Importantly for this page,  PBRT uses SPDs to accurately render the image's irradiance. 
+Spectral power distributions (SPDs) are used to describe radiometric quantities such as radiance. They are a distribution function that represents the amount of light at each wavelength. Importantly for this page,PBRT uses SPDs to accurately render the image's irradiance. 
+
 As previously mentioned, there are 2 ways to assign a value to a spectrum property. The first is to assign the property RGB values. During the rendering, PBRT uses a set of basis functions based on the values to transform it into the SPD form. However, different SPDs can have the same RGB coefficients so PBRT can only make an educated guess of what the correct SPD is. This is further explained in the [PBRT Textbook, Chapter 5](http://www.pbr-book.org/3ed-2018/Color_and_Radiometry/The_SampledSpectrum_Class.html#RGBColor). On the contrary, spectral reflectance values can be directly transformed into the SPD form.  We'll see what affect this has on the images later.
 
 ### Useful Functions
 In this tutorial, there are several useful functions to understand. 
-* [`piMaterialCreate(materialName, 'type', materialType`](https://github.com/ISET/iset3d/blob/dev/utilities/material/piMaterialCreate.m) creates a new material. The name can be anything you would like and the type must be chosen from the options in the function. When new materials are made, their properties appear empty. However, when pbrt renders them, the default values are used.
+* [`piMaterialCreate(materialName, 'type', materialType`](https://github.com/ISET/iset3d-v4/blob/dev/utilities/material/piMaterialCreate.m) creates a new material. The name can be anything you'd like, but the type must be chosen from the options in the function. When new materials are made, their properties appear empty. However, when pbrt renders them, the default values are used.
 * `thisR.get('material', materialName, 'propFlag value')` gets a property value of a material, where propFlag is the property's flag.
 * `thisR.set('material', materialName, 'propFlag value', #)` sets a property value.
 * `thisR.get('material print')` prints the material list.
