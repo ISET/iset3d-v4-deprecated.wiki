@@ -34,8 +34,8 @@ As previously mentioned, there are 2 ways to assign a value to a spectrum proper
 ### Useful Functions
 In this tutorial, there are several useful functions to understand. 
 * [`piMaterialCreate(materialName, 'type', materialType`](https://github.com/ISET/iset3d-v4/blob/dev/utilities/material/piMaterialCreate.m) creates a new material. The name can be anything you'd like, but the type must be chosen from the options in the function. When new materials are made, their properties appear empty. However, when pbrt renders them, the default values are used.
-* `thisR.get('material', materialName, 'propFlag value')` gets a property value of a material, where propFlag is the property's flag.
-* `thisR.set('material', materialName, 'propFlag value', #)` sets a property value.
+* `thisR.get('material', <material>, 'propFlag value')` gets a property value of a material, where propFlag is the property's flag.
+* `thisR.set('material', <material>, 'propFlag value', #)` sets a property value.
 * `thisR.get('material print')` prints the material list.
 * `thisR.get('to')` prints the coordinate the camera is pointing towards.
 * `thisR.set('to', [x y z])` sets the coordinate the camera is pointing towards.
@@ -57,58 +57,61 @@ radMean = sceneGet(scene, 'roimeanenergy', loc);
 In this tutorial, we use 2 regions of interest (one in the center of the sphere and one at the edge of the sphere) to quantitatively compare scenes. This can help us better understand how the properties change the image. The ROIs saved in the code are mapped on to the sphere shown in Figure 2. Throughout the tutorial, the "center" region is referring to the rectangle in the middle of the sphere. The "fringe" region is referring to the rectangle at the outer edge of the sphere. If you choose, you may also draw your own rectangles. 
 
 <p align="center">
-<img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/sphere_ROI.PNG" width="75%" height="75%"> <br/>
+<img src="https://github.com/isetcam/iset3d-v4/wiki/images/material/properties/sphere_ROI.PNG" width="75%" height="75%"> <br/>
 Figure 2: Regions of Interest on sphere
 </p>  
 
 
-## Tutorial: [`t_materials_properties.m`](https://github.com/ISET/iset3d/blob/dev/tutorials/materials/t_materials_properties.m) 
+## Tutorial: [`t_materials_properties.m`](https://github.com/ISET/iset3d-v4/blob/dev/tutorials/materials/t_materials_properties.m) 
 ### The Scene
 The reference scene used in this tutorial is shown in Figure 3. It is a matte sphere with 2 lights illuminating it, a distant light and an environment light. A distant light source is placed at infinity and the light from it arrives to the scene from a single direction. An environment light is an infinite light with an image map casting illumination from many, if not all, directions. In this tutorial, the image map shown in Figure 4 is used. 
 
 <p align="center">
-<img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/ref_Sphere.png" width="50%" height="50%"> <br/> 
+<img src="https://github.com/isetcam/iset3d-v4/wiki/images/material/properties/ref_Sphere.png" width="50%" height="50%"> <br/> 
 Figure 3: Reference Scene
 </p>  
 
 <p align="center">
-<img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/imageMapEx.png" width="50%" height="50%"> <br/> 
+<img src="https://github.com/isetcam/iset3d-v4/wiki/images/material/properties/imageMapEx.png" width="50%" height="50%"> <br/> 
 Figure 4: Image Map
 </p>  
 
 Imagine the image is pasted to the inside of a sphere. Then, each pixel's spherical coordinate is found and used to trace the light rays in the scene. More information about this can be found in the [PBRT textbook, Chapter 12](http://www.pbr-book.org/3ed-2018/Light_Sources/Infinite_Area_Lights.html). To better visualize this, a mirror sphere is placed in the scene. The mirror sphere should reflect the part of the environment behind the camera. We can flip the camera 180 degrees to see if this is accurate. Figure 5 shows (a) the mirror sphere in the scene and (b) the flipped camera view. We can spot similarities in the reflected treeline on the mirror and treeline shown after flipping the view. The code to recreate these images is in [`t_materials_properties.m`](https://github.com/ISET/iset3d/blob/dev/tutorials/materials/t_materials_properties.m). Try moving the camera perspective more to better understand the environment light.
 
 <p align="center">
-(a)<img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/mirrorALT.png" width="40%" height="40%"> 
-(b)<img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/mirror_flippedALT.png" width="40%" height="40%"> <br/> 
+(a)<img src="https://github.com/iset/iset3d-v4/wiki/images/material/properties/mirrorALT.png" width="40%" height="40%"> 
+(b)<img src="https://github.com/iset/iset3d-v4/wiki/images/material/properties/mirror_flippedALT.png" width="40%" height="40%"> <br/> 
 Figure 5: (a) mirror sphere in environment light and (b) flipped camera view
 </p>  
 
 
-### Matte Properties
-The matte material is a purely diffuse surface meaning that all the light incident upon it is scattered at many angles. It has only 2 properties: the diffuse reflectivity and the sigma parameter. The diffuse reflectivity (kd) of a surface is the light that is reflected uniformly in all directions, as explained previously. Sigma is a scalar roughness parameter that represents. This parameter based off two concepts, Lambertian reflection and the Oren-Nayar Model. Lambertian reflection is the case when all the light incident on a surface is uniformly distributed in all directions. The Oren-Nayar model treats V-shaped micro-facets on a surface as each being a Lambertian reflector. The sigma value is the standard deviation of the microfacets' orientation angle. Now understanding sigma, we can see that sigma=0 means all the microfacets on a surface have the same orientation angle. As sigma is increased, the variation of the orientation angles increases. How this all affects the surface roughness is shown in Figure 6. More information about this can be found in the PBRT Textbook, Chapter 8 at these two links: [Lambertian Reflection](http://www.pbr-book.org/3ed-2018/Reflection_Models/Lambertian_Reflection.html) and [Oren-Nayar Model](http://www.pbr-book.org/3ed-2018/Reflection_Models/Microfacet_Models.html)
+### Diffuse Material (Matte) Properties
+Pure matte materials are represented by the material type 'diffuse'. These represent a purely diffuse surface meaning that all the light incident upon it is scattered at many angles. It has only 1 relevant property: the diffuse reflectivity. The diffuse reflectivity (reflectance) of a diffuse-type surface is the light that is reflected uniformly in all directions, as explained previously. 
+
+To add roughness (sometimes called sigma), you need to use the 'coateddiffuse' material type. Reflectance plus Roughness is based off two concepts, Lambertian reflection and the Oren-Nayar Model. Lambertian reflection is when light incident on a surface is uniformly distributed in all directions. The Oren-Nayar model treats V-shaped micro-facets on a surface as each being a Lambertian reflector. The roughness value is the standard deviation of the microfacets' orientation angle. [This was true of sigma in v3, need to double check for roughness in v4].
+
+Now understanding roughness, we can see that roughness=0 means all the microfacets on a surface have the same orientation angle. As roughness is increased, the variation of the orientation angles increases. How this affects the surface roughness is shown in Figure 6. More information about this can be found in the PBRT Textbook, Chapter 8 at these two links: [Lambertian Reflection](http://www.pbr-book.org/3ed-2018/Reflection_Models/Lambertian_Reflection.html) and [Oren-Nayar Model](http://www.pbr-book.org/3ed-2018/Reflection_Models/Microfacet_Models.html)
 
 <p align="center">
 <img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/microfacets.PNG" width="50%" height="50%"> <br/> 
 Figure 6: V-shaped Microfacets with varying roughness (a) high sigma value, lots of variation in orientation angle and (b) low sigma value, little variation in orientation angle.
 </p>  
 
-#### Assigning the kd value 2 ways
-First, we change the kd value to reflect green light by setting the RGB values to [0 0.4 0]. The sigma value is first set to 0, which is the ideal property of a matte surface. The result of this are shown in Figure 7a. 
+#### Assigning the diffuse reflectance value 2 ways
+First, we change the diffuse reflectance value (sometimes referred to as kd) to reflect green light by setting the RGB values to [0 0.4 0].The result of this are shown in Figure 7a. 
 ```
-thisR.set('material', 'white', 'kd value', [0 0.4 0]);
-thisR.set('material', 'white', 'sigma value', 0);
+thisR.set('material', 'white', 'reflectance', [0 0.4 0]);
 ```
-Next, we change the kd value using spectral reflectance values. To do this, an empty array is created, then filled with the desired values. Lastly, the array must be transformed into a format PBRT understands using [`piMaterialCreateSPD.m`](https://github.com/ISET/iset3d/blob/dev/utilities/material/piMaterialCreateSPD.m). The results of this are shown in Figure 7b.
+Next, we change the diffuse reflectance value using spectral reflectance values. To do this, an empty array is created, then filled with the desired values. Lastly, the array must be transformed into a format PBRT understands using [`piMaterialCreateSPD.m`](https://github.com/ISET/iset3d/blob/dev/utilities/material/piMaterialCreateSPD.m). The results of this are shown in Figure 7b.
 ```
 kd_val = zeros(1,length(wave));
 kd_val(wave>480 & wave<600)=0.4;
 spd = piMaterialCreateSPD(wave, kd_val);
-thisR.set('material', 'white', 'kd value', spd);
+thisR.set('material', 'white', 'reflectance', spd);
 ```
 <p align="center">
-a. <img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/matte_sig0.png" width="40%" height="40%"> 
-b. <img src="https://github.com/isetcam/iset3d/wiki/images/material/properties/matte_SpecRefVal.png" width="40%" height="40%"> <br/> 
+a. <img src="https://github.com/isetcam/iset3d-v4/wiki/images/material/properties/matte_sig0.png" width="40%" height="40%"> 
+b. <img src="https://github.com/isetcam/iset3d-v4/wiki/images/material/properties/matte_SpecRefVal.png" width="40%" height="40%"> <br/> 
 Figure 7: Green Matte sphere using (a) RGB values and (b) Spectral Reflectance Values
 </p> 
 
