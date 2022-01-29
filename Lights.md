@@ -1,5 +1,3 @@
-## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor. 
-
 ## Controlling the scene lighting
 
 Light sources are essential in the scene. As of January 2022, they are treated as assets, which allows more flexibility. However, it does require some changes, so some previous code and documentation needs to change -- which is in process:
@@ -19,7 +17,7 @@ piLightCreate('list env lights');     % Lists the EXR files we have for environm
 
 ### Environment (skymaps)
 
-Environmental lights (meaning they surround the whole scene and are far away) are an important class. You can create them by setting your own parameters or using the @Recipe.set('skymap') functionality, as demonstrated in: 
+Environmental lights (meaning they surround the whole scene and are far away) are an important class. You can create them by setting your own parameters or using the @Recipe.set('skymap') functionality, as demonstrated in:
 
 ```
 t_skymapDaylight.m
