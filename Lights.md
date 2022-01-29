@@ -1,9 +1,8 @@
-## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor.   
- 
+## NOTE: Some of this is still tied to iset3d-v3, so caveat emptor. 
 
 ## Controlling the scene lighting
 
-Light sources are essential in the scene. They are managed by a separate slot in the recipe, and there are special methods for creating, adding, deleting, and modifying lights.
+Light sources are essential in the scene. As of January 2022, they are treated as assets, which allows more flexibility. However, it does require some changes, so some previous code and documentation needs to change -- which is in process:
 
 If you already have a recipe, you may need a few simple utilities
 
