@@ -33,7 +33,7 @@ As previously mentioned, there are 2 ways to assign a value to a spectrum proper
 
 ### Useful Functions
 In this tutorial, there are several useful functions to understand. 
-* [`piMaterialCreate(materialName, 'type', materialType`](https://github.com/ISET/iset3d-v4/blob/dev/utilities/material/piMaterialCreate.m) creates a new material. The name can be anything you'd like, but the type must be chosen from the options in the function. When new materials are made, their properties appear empty. However, when pbrt renders them, the default values are used.
+* [`piMaterialCreate(materialName, 'type', materialType)`](https://github.com/ISET/iset3d-v4/blob/dev/utilities/material/piMaterialCreate.m) creates a new material. The name can be anything you'd like, but the type must be chosen from the options in the function. When new materials are made, their properties appear empty. However, when pbrt renders them, the default values are used.
 * `thisR.get('material', <material>, 'propFlag value')` gets a property value of a material, where propFlag is the property's flag.
 * `thisR.set('material', <material>, 'propFlag value', #)` sets a property value.
 * `thisR.get('material print')` prints the material list.
