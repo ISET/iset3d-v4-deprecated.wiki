@@ -5,7 +5,7 @@ There are many materials provided for you in ISET3D with various properties. Som
 
 This page uses images created in the tutorial [`t_materials_properties.m`](https://github.com/ISET/iset3d-v4/blob/dev/tutorials/materials/t_materials_properties.m). More information about the properties each material type has can be found in the [`piMaterialCreate.m`](https://github.com/ISET/iset3d-v4/blob/dev/utilities/material/piMaterialCreate.m) function. 
 
-> A video supplement to this page can be found [here](https://youtu.be/-nUJBhDSeSk). 
+> A video supplement to this page based on pbrt-v3 can be found [here](https://youtu.be/-nUJBhDSeSk). Note that because it was recorded based on v3, it has a lot of references to v3-specific features such as Uber materials. So it is helpful, but no longer completely applicable for v4.
 
 ## Background Information
 ### Reflections
