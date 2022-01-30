@@ -9,14 +9,23 @@ Some computational notes might go here.  For example, here is the HTML summary o
 *  [tls_renderingNoise.mlx](https://htmlpreview.github.io/?https://github.com/ISET/iset3d-v4/blob/dev/scripts/renderingnoise/tls_renderingNoise.html)
 
 ***
+The type of object and data returned by piRender() is determined based on the 'render type' parameter, and whether or not you are using an 'omni' camera with a lens.
 
 ## Radiance
 
+By default the scene's Radiance is returned as part of a scene object. e.g. 'render type', 'radiance'.
+
 ## Irradiance
+
+If your recipe includes a camera with non-pinhole optics, then an oi object is returned with the irradiance falling on the film plane.
 
 ## Depth
 
+If you also want a depthmap of the scene, 'filmtype', {'radiance', 'depth'} will populate a depthmap in the returned object, if depth information is available. In v4, depth, along with radiance, is returned by default.
+
 ## Metadata
+
+There are other types of metadata (like object labels) that we will be able to retrieve in future, but that haven't been implemented yet.
 
 Link to here.
 [Advanced rendering](Rendering-advanced)
