@@ -23,6 +23,8 @@ If your recipe includes a camera with non-pinhole optics, then an oi object is r
 
 If you also want a depthmap of the scene, 'filmtype', {'radiance', 'depth'} will populate a depthmap in the returned object, if depth information is available. In v4, depth, along with radiance, is returned by default.
 
+`t_piIntro_Chess` provides an example of rendering both radiance and depth for a scene
+
 ## Metadata
 
 There are other types of metadata (like object labels) that we will be able to retrieve in future, but that haven't been implemented yet.
