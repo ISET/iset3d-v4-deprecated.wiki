@@ -1,3 +1,7 @@
+In many ways, rendering is at the center of the 3D version of ISET. A recipe, that includes descriptions of objects, materials, lights, cameras, textures, and a set of instructions, is turned into a multi-channel (.exr) output that can include scene radiance, irradiance at the film plane, depth information, object labels, and other metadata. Combining ISET3d-v4 with a customized version of pbrt-v4 means that radiance and irradiance can be calculated per wavelength band, and that irradiance calculations include a sophisticated optics model. The good news is that all this "under the hood" power is relatively easy to access.
+
+## Rendering a Recipe
+
 Once a recipe is fully defined, we use piWrite() and piRender() to create the scene or optical image. 
 
 There is also a handy "macro" piWRS(<recipe>) that writes out the recipe object, renders it using pbrt, and then displays it in the appropriate window (scene or oi). The type of result is determined by whether the camera used to render includes a lens. If it does, then the return value is an oi (an optical image of the scene displayed through the lens). If there is no lens (e.g. a pinhole/perspective camera), then the returned value is a scene object.
