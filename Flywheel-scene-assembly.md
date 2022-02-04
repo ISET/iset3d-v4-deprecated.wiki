@@ -1,6 +1,6 @@
 Tutorial
 
-* [t_piDrivingScene_demo](https://github.com/ISET/iset3d/blob/master/tutorials/sceneauto/t_piDrivingScene_demo.m) - Assembles assets on Flywheel into a driving scene
+* [t_piDrivingScene_demo](https://github.com/ISET/isetauto/blob/zhenyi/tutorials/t_piDrivingScene_demo.m) - Assembles assets on Flywheel into a driving scene
 
 Related tutorials
 
