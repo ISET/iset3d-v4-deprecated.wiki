@@ -1,8 +1,6 @@
 ## General ISET3d-v4 action items
 
-*   lenstool or equivalent for v4
-*   Fixed? EXR2BIN code for omni camera type
-*   rotation for skymap
+*   ActiveTransforms don't run on GPU --- PBRT action item
 *   Sort out why depth doesn't always seem to work
 *   Some assets are generating faulty material files (unused Kd, for example)
 *   Not sure CA works?
