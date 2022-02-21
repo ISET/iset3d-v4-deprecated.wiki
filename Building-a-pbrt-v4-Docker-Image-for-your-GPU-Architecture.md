@@ -42,10 +42,9 @@ git clone https://github.com/iset/isetcam
 git clone https://github.com/iset/iset3d-v4
 ```
 
-*   Either create a sub-directory for your Docker build, called something like "pbrt-docker", or:  
-    if you use the dockerDev branch of iset3d-v4, it includes a docker/build sub-directory already
-*   cd to whichever directory you've chosen
-*   Clone Spectral version of pbrt-v4 into that folder
+*   Checkout the Dev branch of iset3d-v4 -- it includes a docker/build/gpu sub-directory already
+*   cd to docker/build/gpu
+*   [MIGHT NOT BE NEEDED?] Clone Spectral version of pbrt-v4 into that folder
 
 ```
 git clone --recursive https://github.com/scienstanford/pbrt-v4 
@@ -55,9 +54,8 @@ git clone --recursive https://github.com/scienstanford/pbrt-v4
 
 This gets pretty tricky and isn't for the faint of heart.
 
-*   We've only tested with the 470.57  drivers for Linux from Nvidia
-*   We've only tested with CUDA 11.4
-*   We've only tested with CUDA Toolkit 11.4
+*   We've primarily tested with the 470.57 and 470.103  drivers for Linux from Nvidia with CUDA & CUDA toolkit 11.4
+*   We've also built from driver 510 with CUDA 11.6, but only on a dev machine.
 
 Some of those are not the current version, so you need to dig them up. 
 
@@ -112,7 +110,7 @@ Restart docker daemon:
 
 ## Setting up Optix
 
-We've only tested with Nvidia Optix 7.2, which you can download from their developer site (although it may require you signing up for a developer account): [NVIDIA OptiX™ Legacy Downloads | NVIDIA Developer](https://developer.nvidia.com/designworks/optix/downloads/legacy).
+We've only tested with Nvidia Optix 7.2 and 7.3, which you can download from their developer site (although it may require you signing up for a developer account): [NVIDIA OptiX™ Legacy Downloads | NVIDIA Developer](https://developer.nvidia.com/designworks/optix/downloads/legacy).
 
 You can then place the un-zipped Optix release in your pbrt-v4 folder. Building requires a cmake process.
 
@@ -125,6 +123,8 @@ Even once made there can be some wrinkles, per this note from the pbrt-v4 Readme
 %
 wget https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v2.5.3.zip
 unzip openexr-2.5.3.zip % (or it may have downloaded as v.2.5.3.zip)
+
+%% This might not be needed any more as it might get done in the Dockerfile!
 cd openexr-2.5.3
 % To install, download and unzip and in a terminal run
 mkdir build
@@ -136,17 +136,14 @@ sudo make install
 
 ## Building the Docker Image:
 
-Get the Dockerfile & build.sh from the iset3d-v4 repo, and place in your build folder
+Use the Dockerfile_<GPUARCH> & build_<GPUARCH>.sh from the iset3d-v4 repo that are in the build folder
 
-Consider editing the build.sh to specify the Docker image as one specific to your GPU architecture. For example: "pbrt-v4-gpu-volta" We know for sure that the Docker containers need to be built per Nvidia GPU architecture, but we are hopeful that all GPUs of a particular architecture running on the same OS can share the same Docker container. \[This is pretty specific, as native Ubuntu images don't seem to run on Ubuntu under Windows using WSL2).
-
-Running "sh ./build.sh" should invoke the baseline Docker image context and compile the CUDA Architecture-specific portions.
+Running "sh ./build_<GPUARCH>.sh" should invoke the baseline Docker image context and compile the CUDA Architecture-specific portions.
 
 ## Other Notes:
 
-We have had no luck building under Windows, and so far have not been able to use a pbrt-v4-gpu Linux container under WSL2.
+We have had no luck building a GPU version under Windows, and so far have not been able to use a pbrt-v4-gpu Linux container under WSL2.
 
-The dockerDev branch of iset uses an experimental image: pbrt-v4-gpu-ampere-bg -- that is specific to Linux & Ampere GPUs. It initializes a container & then re-uses it. That saves about 20 seconds of image load overhead for every pbrt call except the first one. 
 
 # BELOW ARE TASKS THAT I EITHER THOUGHT WERE NEEDED, OR WERE NEEDED WHEN BUILDING WITH OLDER VERSIONS OF the DOCKERFILE & BASE CONTAINER
 
