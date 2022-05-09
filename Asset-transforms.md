@@ -8,7 +8,7 @@ The nodes of the **asset tree** specify the object properties and the geometric 
 
 The combination of transforms is applied to all of the objects beneath that node in the order specified in the node. The information specified in a transform node is written into a PBRT file by piWrite.  Remember that the order of the transformations matters, most importantly the order of the scale transformations.  
 
-To help the user understand the impact of the transformations we hae added recipe.set() and recipe.get() methods that ask for the 'world position', which accounts for the combination of transformations.
+To help the user understand the impact of the transformations we added recipe.set() and recipe.get() methods that ask for the 'world position', which accounts for the combination of all the transformations defined for an asset.
 
 ## Transform node structs
 
