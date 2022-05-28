@@ -21,7 +21,7 @@ To run on a particular machine using the Docker GPU version you set up a Matlab 
 
 '''
 
-> getpref('docker')
+\> getpref('docker')
 
 ans = 
 
