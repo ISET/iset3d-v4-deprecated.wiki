@@ -1,23 +1,17 @@
 These notes explain how to configure your computer and Matlab environment to render using a GPU on a remote machine.  We assume that you have access to a machine with a GPU and the a Docker container that will use it to render with PBRT.
 
 *   You need key-validated ssh access to the remote machine (see how to below). 
-*   You need to create a Docker context on your machine that points at your ssh endpoint  
-    This is done by running 
+*   The @dockerWrapper method you use should be configured for your remote machine.  At present, the method is configured only for our Stanford lab, which can serve as an example.
 
-`docker context create --docker host=ssh://\<username@hostname> remote-render`
-
-*   You need to know what the appropriate docker image is on the rendering server. That gets plugged in to the render settings.  For example, Vistalab users on the machine in our distinguished colleague's room has digitalprodev/pbrt-v4-gpu-ampere-mux.  This is shown in the example below
-
-"Help dockerWrapper" is one good place for making sure you have the right parameters.  We might shift to keeping the master in piRender.  The examples here are current as of January 24th, 2022.
+"Help dockerWrapper" is one good place for making sure you have the right parameters.
 
 If you get the parameters right, and the server is up and listening your renders should run there.
 
 s_demoChess is a sample script that creates many images from the ChessSet scene, and generates an illlustrative video.
 
-
 ## Matlab setprefs for executing piRender
 
-To run on a particular machine using the Docker GPU version you set up a Matlab 'pref' with the name 'docker'.  The basic look is this shown in this example for one user.
+To run the Docker on a GPU, we up the default parameters using the Matlab 'pref' method, storing the parameters in a variable 'docker'.  The basic look of 'docker' for one user is:
 
 '''
 
