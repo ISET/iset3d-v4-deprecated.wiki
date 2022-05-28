@@ -17,19 +17,33 @@ s_demoChess is a sample script that creates many images from the ChessSet scene,
 
 ## Matlab setprefs for executing piRender
 
-To run on a particular machine using the Docker GPU version you set up a Matlab 'pref'.  The basic look is this
+To run on a particular machine using the Docker GPU version you set up a Matlab 'pref' with the name 'docker'.  The basic look is this
 
-```
-renderString = {'gpuRendering', true, ...
-                'remoteMachine', <machine name>,...
-                'renderContext', <docker context>,...
-                'remoteImage',  'digitalprodev/pbrt-v4-gpu-ampere-mux', ...
-                'remoteRoot',<homedir>, ...
-                'remoteUser', uName, ...
-                'localRoot', <should only be needed for Windows/WSL>, ...
-                'whichGPU', <#>}; % omit or set to -1 for any, otherwise from 0 up
-setpref('docker', 'renderString', renderString);
-```
+'''
+>> getpref('docker')
+
+ans = 
+
+  struct with fields:
+
+          verbosity: 0
+         remoteUser: 'wandell'
+       gpuRendering: 1
+     remoteImageTag: 'latest'
+           whichGPU: 0
+          localRoot: '/mnt/c'
+         remoteRoot: '/home/wandell'
+        localRender: 0
+      localImageTag: 'latest'
+      remoteMachine: 'muxreconrt.stanford.edu'
+        remoteImage: ''
+      renderContext: 'remote-mux'
+         localImage: ''
+    localVolumePath: '/Users/wandell/Documents/MATLAB/iset3d-v4/local/'
+'''
+
+These docker prefs work with the method @dockerWrapper for defaults and for managing docker contexts and remote or local rendering.
+
 ## Setting up the ssh key
 
 You need to be able to issue the command 
