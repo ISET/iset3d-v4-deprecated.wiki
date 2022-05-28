@@ -17,10 +17,11 @@ s_demoChess is a sample script that creates many images from the ChessSet scene,
 
 ## Matlab setprefs for executing piRender
 
-To run on a particular machine using the Docker GPU version you set up a Matlab 'pref' with the name 'docker'.  The basic look is this
+To run on a particular machine using the Docker GPU version you set up a Matlab 'pref' with the name 'docker'.  The basic look is this shown in this example for one user.
 
 '''
->> getpref('docker')
+
+> getpref('docker')
 
 ans = 
 
