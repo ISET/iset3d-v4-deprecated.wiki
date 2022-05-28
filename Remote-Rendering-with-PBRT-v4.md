@@ -74,14 +74,6 @@ cat ~/.ssh/id_rsa.pub | ssh user@123.45.56.78 "mkdir ~/.ssh; cat >> ~/.ssh/autho
 
 You will be asked for a password for that machine.  Ask Brian/Zheng/Dave for the machines we use.
 
-## Create the docker context
-
-This is a single docker command. The renderContext should be the same one that you set in setpref.
-
-```
-docker context create --docker host=ssh://username@machineaddress <renderContext>
-```
-
 ## Useful commands
 
 To get list of running containers:
@@ -111,7 +103,5 @@ dockerWrapper.reset();
 ```
 
 ## Usage Notes:
-
-You may need to copy scene components like material/texture files to the scene's directory. Otherwise ISET3d may simply put full local pathnames for them into the relevant .pbrt file, but pbrt running on the remote machine won't have them. Everything in the scene's directory is copied to the rendering server by the remote rendering code automatically.
 
 Also, while more than one client can render on a GPU at the same time, Nvidia GPUs don't page out memory for the non-running containers. So the total size (in GPU RAM) of the scenes being rendered can't exceed the size of the GPU's RAM. The nvidia-smi command will give you information about what is currently loaded and how much RAM it consumes.
