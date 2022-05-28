@@ -1,6 +1,5 @@
 These notes explain how to configure your computer and Matlab environment to render using a GPU on a remote machine.  We assume that you have access to a machine with a GPU and the a Docker container that will use it to render with PBRT.
 
-*   At present, we use the syncIntoDocker branch of iset3d-v4. This will move into the main branch later.
 *   You need key-validated ssh access to the remote machine (see how to below). 
 *   You need to create a Docker context on your machine that points at your ssh endpoint  
     This is done by running 
