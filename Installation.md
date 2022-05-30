@@ -14,7 +14,7 @@ To run ISET3d-v4 locally the user needs three things.
 
                  `docker pull camerasimulation/pbrt-v4-cpu`
 
-4. If you plant to run remotely, see the [ISET3d-V4 remote setup instructions](Remote-Rendering-with-PBRT-v4) 
+4. If you plant to run remotely, or with a GPU, see the [ISET3d-V4 remote setup instructions](Remote-Rendering-with-PBRT-v4) 
 
 #### ISETCam or ISETBio
 
