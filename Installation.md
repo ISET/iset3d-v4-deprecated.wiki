@@ -12,7 +12,7 @@ To run ISET3d-v4 locally the user needs three things.
 
 3. The default Docker image. It should be pull automatically when needed, but just in case you can get also get it manually using:
 
-<p style="text-align: center;">`docker pull camerasimulation/pbrt-v4-cpu`</p>
+                 `docker pull camerasimulation/pbrt-v4-cpu`
 
 4. If you plant to run remotely, see the [ISET3d-V4 remote setup instructions](Remote-Rendering-with-PBRT-v4) 
 
