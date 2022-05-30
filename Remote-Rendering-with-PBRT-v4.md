@@ -1,11 +1,16 @@
-These notes explain how to configure your computer and Matlab environment to render using a GPU on a remote machine.  We assume that you have access to a machine with a GPU and the a Docker container that will use it to render with PBRT.
+This page explains how to configure ISET3d-V4 for remote execution. We refer to the user's machine as **Local** and the remote machine as **Remote**. We assume that the user has an account on Remote, and that Remote has the Docker containers installed to execute PBRT.  The necessary containers depend on the hardware on Remote, as explained below.
 
-*   You need key-validated ssh access to the remote machine (see how-to below). 
-*   The @dockerWrapper method should include the information needed for your remote machine.  
+*   The user needs key-validated ssh access from Local to Remote (see how-to below). 
+*   The user needs to be part of the docker group on Remote
+*   The @dockerWrapper method may need to be modified to specify properties of the Remote machine, including
+    *  PBRT Docker images installed on Remote.  
+    *  User name and home directory
 
-"Help dockerWrapper" is one good place for making sure you have the right parameters.
+## Overview
 
-s_demoChess is a sample script that creates many images from the ChessSet scene, and generates an illlustrative video.
+Rendering with ISET3d normally operates by reading a base PBRT scene file into a Matlab recipe, editing the recipe, and then writing out a modified version of the base scene into ISET3d/local.  When running locally, a Docker container mounts the local data and executes PBRT, and writes out the result in the local directory.
+
+When running remotely, the data from the local directory are sync'd (rsync) to a directory on Remote.  The Docker container is executed on the remote machine.  Finally, the output is rsync'd back to the local directory on Local.  The reason for remote execution is to provide access to faster hardware (e.g., Nvidia GPUs) on the remote machine.
 
 ## Default rendering parameters
 
