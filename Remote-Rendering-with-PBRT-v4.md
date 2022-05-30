@@ -1,20 +1,19 @@
-This page explains how to configure ISET3d-V4 for remote execution. We refer to the user's machine as **Local** and the remote machine as **Remote**. We assume that the user has an account on Remote, and that Remote has the Docker containers installed to execute PBRT.  The necessary containers depend on the hardware on Remote, as explained below.
+This page explains how to configure ISET3d-V4 for remote execution. The reason for remote execution is to provide access to faster hardware (e.g., Nvidia GPUs) on the remote machine. We refer to the user's machine as **Local** and the remote machine as **Remote**. 
 
 ## Overview
 
 Rendering with ISET3d normally operates by reading a base PBRT scene file into a Matlab recipe, editing the recipe, and then writing out a modified version of the base scene into ISET3d/local.  When running locally, a Docker container mounts the local data and executes PBRT, and writes out the result in the local directory.
 
-When running remotely, the data from the local directory are sync'd (rsync) to a directory on Remote.  The Docker container is executed on the remote machine.  Finally, the output is rsync'd back to the local directory on Local.  The reason for remote execution is to provide access to faster hardware (e.g., Nvidia GPUs) on the remote machine.
+To run remotely, we rsync the local directory to the user's account on Remote.  The relevant Docker image on Remote mounts this directory and executes.  We then rsync the result back to the local directory on Local. For remote rendering to work requires several permissions.
 
-*   The user needs key-validated ssh access from Local to Remote (see how-to below). 
-*   The user needs to be part of the docker group on Remote
-*   The @dockerWrapper method may need to be modified to specify properties of the Remote machine, including
-    *  PBRT Docker images installed on Remote.  
-    *  User name and home directory
+*   The user account information must be specified,
+*   The user needs key-validated ssh access from Local to Remote (see how-to below),
+*   The user needs to be part of the docker group on Remote,
+*   The @dockerWrapper method must specify the PBRT Docker images installed on Remote.
 
-## Default rendering parameters
+## Storing the remote rendering parameters
 
-Individuals set default parameters for remote rendering using the Matlab 'pref' method. The defaults are stored in a variable 'docker'.  The basic look of 'docker' for one user is:
+Individuals set default parameters for remote rendering using the Matlab 'pref' method. The defaults are stored in a Matlab preference variable 'docker'.  An example of the 'docker' remote rendering parameters for one user is:
 
 '''
 
@@ -40,7 +39,9 @@ ans =
     localVolumePath: '/Users/wandell/Documents/MATLAB/iset3d-v4/local/'
 '''
 
-The method @dockerWrapper reads these defaults when executing remote or local rendering.
+These parameters answer the questions about how to execute on Remote.  The parameters include the user's account, the user's home directory, and the name of the machine.  The @dockerWrapper class already contains the names of the relevant docker images on Remote, so these are not stored explicitly in the prefs.  There is a slot for the remoteImage, however, for special cases.
+
+The @dockerWrapper methods reads these parameters from the Matlab preference setting, which is stored across sessions, when @dockerWrapper creates an instance.
 
 ## Setting up the ssh key
 
@@ -106,13 +107,13 @@ dockerWrapper.reset();
 ```
 ISET3d-v4 will try and find the right docker container to use for piRender and dockerWrapper.render, but in case you need to find one yourself:
 
-## Existing Docker images for pbrt with GPU support:
+## Docker images for pbrt with GPU support:
 
-camerasimulation/pbrt-v4-gpu-t4 (for Zhenyi's cloud machine)  
-digitalprodev/pbrt-v4-gpu-ampere-bg (for the UPenn machine)
+We have built only a few Docker images with PBRT GPU support.  These are:
 
-digitalprodev/pbrt-v4-gpu-mux (for the Vistalab machine)  
-...
+* camerasimulation/pbrt-v4-gpu-t4 (for Zhenyi's cloud machine)  
+* digitalprodev/pbrt-v4-gpu-ampere-bg (for the UPenn machine)
+* digitalprodev/pbrt-v4-gpu-mux (for the Vistalab machine)  
 
 ## Usage Notes:
 
