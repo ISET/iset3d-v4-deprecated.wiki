@@ -1,10 +1,10 @@
 ### Operating systems
 
-ISET3D-v4 has been tested on Ubuntu/Linux, MacOS, and Windows 10 and 11.
+ISET3D-v4 has been tested on Ubuntu/Linux, MacOS, and Windows 10 and 11.  
 
 ### Required
 
-To get ready for ISET3d-v4 you need three things.  
+To run ISET3d-v4 locally the user needs three things.  
 
 1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
 
@@ -13,9 +13,10 @@ To get ready for ISET3d-v4 you need three things.
 3. The default Docker image. It should be pull automatically when needed, but just in case you can get also get it manually using:
     `docker pull camerasimulation/pbrt-v4-cpu`
 
-Then you should be able to pull this repo, add it to your MATLAB path, and begin working. Typically it is also used in conjunction with either ISETCam or ISETBio.
+Then you should be able to pull this repo, add it to your MATLAB path, and begin working. 
 
 #### ISETCam or ISETBio
+
 We use ISET3d with ISETCam (for engineers working with cameras) or ISETBio (for scientists and engineers working with human vision).
 
 ISETCam is downloaded using: `git clone http://github.com/ISET/isetcam.git`
@@ -28,13 +29,11 @@ NOTE: ISET3d will not run when both are on your path. You can determine which is
 
 ISET3d-v4 can make use of PBRT-v4's GPU support under certain conditions:
 
-1. You'll need access to an Nvidia GPU with Compute Capability 6.0 or higher (local or remote)
+1. The Docker containers only support Nvidia GPUs with Compute Capability 6.0 or higher (local or remote)
 
-2. You'll need to [make sure that there is an ISET3d-v4 Docker image for it](Docker-GPU)
+2. You'll need to [have an ISET3d-v4 Docker image for your configuration](Docker-GPU)
 
-3. Follow the [setup instructions here](Remote-Rendering-with-PBRT-v4) 
-
-NOTE: GPU support is still quite new and has only been tested on a couple different GPUs. 
+3. If you are running remotely, see the [ISET3d-V4 remote setup instructions](Remote-Rendering-with-PBRT-v4) 
 
 # Optional 
 
