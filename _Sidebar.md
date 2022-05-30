@@ -36,8 +36,7 @@
   * [PLY format](PLY-Reformating)
   * [Cloud overview](Cloud-overview)
     * [GCP replication](Cloud-replication)
-* [General Notes on moving to v4]
-  * [Web page with lots of specific changes](pbrt-v4-Resources)
+* [Web page with specific V4 changes](pbrt-v4-Resources)
 * [Remote Rendering with PBRT-v4](Remote-Rendering-with-PBRT-v4)
   * [Dockerized PBRT as a Service](Dockerized-PBRT-as-a-Service)
   * [Building a pbrt v4 Docker Image for your GPU Architecture](Building-a-pbrt-v4-Docker-Image-for-your-GPU-Architecture)
