@@ -7,10 +7,8 @@ ISET3D-v4 has been tested on Ubuntu/Linux, MacOS, and Windows 10 and 11.
 To run ISET3d-v4 locally the user needs three things.  
 
 1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
-
 2. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
-
-3. The default Docker image. It should be pull automatically when needed, but just in case you can get also get it manually using:
+3. The default Docker image. It should be pulled automatically when needed, but just in case you can get also get it manually using:
 
                  `docker pull camerasimulation/pbrt-v4-cpu`
 
