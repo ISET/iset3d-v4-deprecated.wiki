@@ -68,7 +68,7 @@ Then we need to copy the key for the machine we use.
 ```
 wandell % ssh-copy-id wandell@<remote-machine-name-here>
 ```
-**General Note:** If you re-invoke ssh-keygen, you will need to re-do the ssh-copy-id for your remote machine. <br>
+**Note:** If you re-invoke ssh-keygen on your computer, you will need to re-do the ssh-copy-id for your remote machine. <br>
 
 **Windows Note:** There isn't a simple ssh-copy-id on Windows, so something like this might be needed:
 
