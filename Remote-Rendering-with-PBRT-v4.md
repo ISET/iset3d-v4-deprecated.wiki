@@ -66,10 +66,11 @@ Overwrite (y/n)? n
 Then we need to copy the key for the machine we use.
 
 ```
-wandell % ssh-copy-id wandell@<machine-name-here>
+wandell % ssh-copy-id wandell@<remote-machine-name-here>
 ```
+**General Note:** If you re-invoke ssh-keygen, you will need to re-do the ssh-copy-id for your remote machine. <br>
 
-Windows Note: There isn't a simple ssh-copy-id on Windows, so something like this might be needed:
+**Windows Note:** There isn't a simple ssh-copy-id on Windows, so something like this might be needed:
 
 cat ~/.ssh/id_rsa.pub | ssh user@123.45.67.89 "cat >> ~/.ssh/authorized_keys" where user is your username (sometimes "root", or whatever you may have set up), and replace 123.45.67.89 with your machine / host / VPS's IP address.
 
