@@ -44,7 +44,9 @@ When the recipe specifies pinhole optics, piRender returns the spectral radiance
 
 ## Tutorials
 
-* [**t_piIntro.mlx**](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/main/tutorials/introduction/t_piIntro.html)
+* [t_piIntro.html](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/main/tutorials/introduction/t_piIntro.html)
+* [t_assets.html](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/main/tutorials/assets/t_assets.html)
+* [t_materials.html](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/main/tutorials/materials/t_materials.html)
 
 ## Function naming Convention
 
