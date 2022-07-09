@@ -1,5 +1,5 @@
 
-**Beginning January 15, 2022, ISET3d development moved to ISET3d-v4**
+**Beginning January 15, 2022, ISET3d development moved to PBRT Version 4 with GPU support**
 
 Currently the Wiki pages are mostly a clone of the V3 versions, so they have a lot of old information, but we're working on bringing them up to date. Please feel free to chip in.
 
@@ -7,7 +7,7 @@ NOTE: We are currently working actively on the 'dev' branch, so if you have an i
 
 ***
 
-The **ISET3d (v4)** repository is an imaging toolbox that contains code allowing Matlab users to render PBRT files into **ISETCam** (or **ISETBio**) scenes and optical images.  As an example here is a synthetic image rendered using ISET3d:
+The **ISET3d** repository is an imaging toolbox that contains code allowing Matlab users to render PBRT files into **ISETCam** (or **ISETBio**) scenes and optical images.  As an example here is a synthetic image rendered using ISET3d:
 
 <p align="center">
 <img src="https://github.com/isetcam/iset3d/wiki/images/drivingScene.png" width="500" height="281">
