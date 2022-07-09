@@ -4,28 +4,15 @@
 ***
 
 ### Getting Scenes via ieWebGet
-Some common pbrt scenes (and other image assets) are stored on publicly-accessible web servers. To make working with them easier, isetcam includes a wrapper function, ieWebGet, that knows how to find, download, and if needed unpack them into the data folder of iset3d (or of isetcam if appropriate). Most of our tutorials and scripts use this function already, so you can look at them for examples of pulling down scenes for yourself.
-
-### Archiva database
-We store about 20 PBRT scenes on an Archiva webserver. Read about how to list and download these scene on the [Archiva database page](Archiva-database).   
-
-### Flywheel database 
-We store many graphics assets for automotive scenes in a [Flywheel.io](https://flywheel.io) database. By randomly sampling from the assets, we create a large variety of scenes. Read about the assets, scenes, and Flywheel on the [Flywheel database page](Flywheel-database).
-
-### Creating assets
-A typical asset is created via Cinema 4D (C4D).  We adjust the materials and positions and labels using C4D.  Then we save them using the PBRT exporter, which is a C4D plugin. We have been using a directory on Gray. 
-
-The output files from C4D are
-
-* The asset master file (e.g., Car_007.pbrt)
-* A file that is included by the master describing the geometry (Car_007_geometry.pbrt)
-* A file that describes the materials for different parts of the mesh geomtry (Car_007_materials.pbrt)
-
-There are sub-directories containing texture files (texture) and mesh components (scene) used by this asset.
-
-After additional processing using iset3d, we create a default render recipe just for this asset. The recipe is also stored in the directory as a JSON file (Car_007.json) that includes the rendering parameters for the default view.
+Some common pbrt scenes (and other image assets) are stored on publicly-accessible web servers. To make working with them easier, ISETCam includes a wrapper function, **ieWebGet**, that finds, downloads, and if needed unzips them into a local folder of iset3d (or isetcam if appropriate). Most of our tutorials and scripts use this function already, so you can look at them for examples of pulling down scenes for yourself.
 
 ### Assets
+We are accumulating assets and PBRT scenes over time.  Some of these are stored in our Flywheel instance, others in cardinal.stanford.edu and accessed via ieWebGet.  The Flywheel assets require permission to download.  The cardinal.stanford.edu assets are open.  That site also includes various hyperspectral and high dynamic range images.  See the ISETCam wiki page for more information.
+
+#### Blender
+Describe the blender exporter here a bit.
+
+#### Flywheel
 A session stores a collection of assets of a given type, such as cars, people or a buses.  Each asset has a name, class, material, and geometry structure. 
 
 Each acquisition within a session includes a collection of files that describe a particular asset.  These files are (c4d, obj, mtl, zip file of pbrt graphics resources). To do a PBRT rendering, we download the zip file, which contains everything we need to put this asset into a PBRT scene.
