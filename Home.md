@@ -1,10 +1,7 @@
 
 **Beginning January 15, 2022, ISET3d development moved to PBRT Version 4 with GPU support**
 
-NOTE: We are working actively on the 'dev' branch. If you have an issue getting something to run using the master branch, it is worth doing a checkout of the dev branch to try it.
-
 ***
-
 
 <p align="center">
 <img src="https://github.com/isetcam/iset3d/wiki/images/drivingScene.png" width="500" height="281">
@@ -17,6 +14,8 @@ A goal of the ISET software collection is to produce code that makes the ideas c
 [NOTE: Please let us know if you have a clearer way to implement an idea, or please propose a clarifying comment in the code or wiki. Double thanks if you can speed up a calculation and still keep it clear!]
 
 We expect **ISET3d** and **ISETCam** will be toolboxes (libraries) on a user's Matlab path. Projects will be in a separate directory or GitHub repository. 
+
+**NOTE** We are working actively on the 'dev' branch. If you have an issue getting something to run using the master branch, it is worth doing a checkout of the dev branch to try it.
 
 ## Docker
 
