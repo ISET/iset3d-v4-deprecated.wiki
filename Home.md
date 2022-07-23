@@ -10,14 +10,13 @@ NOTE: We are working actively on the 'dev' branch. If you have an issue getting 
 <img src="https://github.com/isetcam/iset3d/wiki/images/drivingScene.png" width="500" height="281">
 </p>
 
-ISET3d provides the ability to create physically-realistic complex scenes -- with labels -- that accurately represent natural scene properties (illumination, surface reflectance, multiple bounces) which we hope will advance science and engineering. 
+ISET3d uses computer graphics path tracing to render physically-realistic complex scenes -- with labels -- that accurately represent natural scene properties (illumination, surface reflectance, multiple bounces).  ISET3d is integrated with [ISETCam](https://github.com/isetcam/isetcam/wiki) and [ISETBio](https://github.com/isetbio/isetbio/wiki). 
 
-ISET3d is fully integrated with [ISETCam](https://github.com/isetcam/isetcam/wiki) and [ISETBio](https://github.com/isetbio/isetbio/wiki). 
-A goal of the whole ISET software collection, just as with PBRT, is for the code to make the ideas clear. Computational efficiency is valuable, but a secondary concern.  
+A goal of the ISET software collection is to produce code that makes the ideas clear. Computational efficiency is valuable, but a secondary concern.  
 
 [NOTE: Please let us know if you have a clearer way to implement an idea, or please propose a clarifying comment in the code or wiki. Double thanks if you can speed up a calculation and still keep it clear!]
 
-We expect **ISET3d** will be used as a toolbox (library) on a user's Matlab path. Projects will be in a separate directory or GitHub repository. 
+We expect **ISET3d** and **ISETCam** will be toolboxes (libraries) on a user's Matlab path. Projects will be in a separate directory or GitHub repository. 
 
 ## Docker
 
