@@ -1,19 +1,14 @@
 
 **Beginning January 15, 2022, ISET3d development moved to PBRT Version 4 with GPU support**
 
-Currently the Wiki pages are mostly a clone of the V3 versions (ISET3d-v3), so they have a lot of old information, but we're working on bringing them up to date. Please feel free to chip in.
-
-NOTE: We are currently working actively on the 'dev' branch, so if you have an issue getting something to run using the master branch, it is worth doing a checkout of the dev branch to try it.
+NOTE: We are working actively on the 'dev' branch. If you have an issue getting something to run using the master branch, it is worth doing a checkout of the dev branch to try it.
 
 ***
 
-The **ISET3d** repository allows Matlab users to render PBRT V4 files into **ISETCam** (or **ISETBio**) scenes and optical images.  As an example here is a synthetic image rendered using ISET3d:
 
 <p align="center">
 <img src="https://github.com/isetcam/iset3d/wiki/images/drivingScene.png" width="500" height="281">
 </p>
-
-We are developing this toolbox to enable vision scientists and engineers to work with quantitative graphics methods, starting by specifying three-dimensional scenes with physical units. Further, because these scenes are synthetic they can be labeled precisely and accurately, and thus be used for machine learning applications. 
 
 ISET3d provides the ability to create physically-realistic complex scenes -- with labels -- that accurately represent natural scene properties (illumination, surface reflectance, multiple bounces) which we hope will advance science and engineering. 
 
@@ -22,11 +17,11 @@ A goal of the whole ISET software collection, just as with PBRT, is for the code
 
 [NOTE: Please let us know if you have a clearer way to implement an idea, or please propose a clarifying comment in the code or wiki. Double thanks if you can speed up a calculation and still keep it clear!]
 
-We assume that **ISET3d** will be used as a toolbox (library) placed on a user's Matlab path. Users should keep their projects in a separate directory or GitHub repository. 
+We expect **ISET3d** will be used as a toolbox (library) on a user's Matlab path. Projects will be in a separate directory or GitHub repository. 
 
 ## Docker
 
-ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray tracing). Our modifications are encapsulated in a Docker image that can be launched as a container. The Docker image can run on some modern GPUs.  To do so requires an image generated for a specific Nvidia GPU architecture (e.g. Pascal, Turing, Volta, or Ampere).  See the tab at the right for more instructions.
+ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray tracing). Our modifications to PBRT are encapsulated in a Docker image that can be launched as a container. The Docker image can run on some modern GPUs.  To do so requires an image generated for a specific Nvidia GPU architecture (e.g. Pascal, Turing, Volta, or Ampere).  See the tab at the right for more instructions on how to run the system on a CPU or GPU.
 
 ## Workflow
 
@@ -58,6 +53,6 @@ We use the prefix pi<X> for functions in this repository. The two letters refer 
 * April 2021 - We reorganized the representation of graphics assets (objects and transformations) into a tree.
 * October 2021 - Led by Zhenyi Liu, we are moving from PBRT V3 to PBRT V4. We have a working version of that implementation;  our current research still uses V3. 
 * December, 2021 - We are working on remote rendering support using Nvidia GPUs and PBRT V4. Currently this work in progress is in the dockerDev branch of ISET3d-v4
-* January, 2022 - Our default has been moved to pbrt v4. It can now be run locally or remotely, and on either a CPU or a Compute Capability 6 or better Nvidia GPU -- IF you have a Docker image built for that architecture.
-
+* January, 2022 - Our default has been moved to PBRT V4. It can now be run locally or remotely, and on either a CPU or a Compute Capability 6 or better Nvidia GPU -- IF you have a Docker image built for that architecture.
+* July, 2022 - We renamed the old iset3d ISET3d-V3 and ISET3d-v4 became ISET3d.  Maybe we should have left it as ISET3d-V4.
 
