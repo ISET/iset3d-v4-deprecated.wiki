@@ -28,7 +28,7 @@ ISETBio can be downloaded using: `git clone https://github.com/isetbio/isetbio.g
 
 ISET3d-v4 can make use of PBRT-v4's GPU support under certain conditions:
 
-1. The Docker containers only support Nvidia GPUs with Compute Capability 6.0 or higher (local or remote)
+1. Our Docker containers only support Nvidia GPUs with Compute Capability 6.0 or higher (local or remote)
 
 2. You'll need to [have an ISET3d-v4 Docker image for your configuration](Docker-GPU)
 
@@ -39,7 +39,7 @@ The [ISETLens](https://github.com/ISET/isetlens/wiki) toolbox is used from time-
 
 ### Lightfield Toolbox
 
-Donald Dansereau has written a very useful [Lightfield Toolbox for Matlab](https://github.com/doda42/LFToolbox).  We are organizing our data to take advantage of Donald's work, and we typically clone his repository into the external/ directory.  We suggest that you use Donald's directory rather than the one placed on github by [Hazirbas](https://github.com/hazirbas).
+Donald Dansereau has written a useful [Lightfield Toolbox for Matlab](https://github.com/doda42/LFToolbox).  We are organizing our data to take advantage of Donald's work, and we typically clone his repository into the external/ directory.  We suggest that you use Donald's directory rather than the one placed on github by [Hazirbas](https://github.com/hazirbas).
 
 
 
