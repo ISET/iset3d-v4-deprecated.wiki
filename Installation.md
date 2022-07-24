@@ -8,7 +8,7 @@ To run ISET3d-v4 locally the user needs three things.
 
 1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
 2. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
-3. The default Docker image. It should be pulled automatically when needed, but just in case you can get also get it manually using:
+3. The PBRT Docker image. It should be pulled automatically when needed, but just in case you can get also get it manually using:
 
                  `docker pull camerasimulation/pbrt-v4-cpu`
 
@@ -18,11 +18,11 @@ To run ISET3d-v4 locally the user needs three things.
 
 We use ISET3d with ISETCam (for engineers working with cameras) or ISETBio (for scientists and engineers working with human vision).
 
-ISETCam is downloaded using: `git clone http://github.com/ISET/isetcam.git`
+ISETCam can be downloaded using: `git clone http://github.com/ISET/isetcam.git`
 
-ISETBio is downloaded using: `git clone https://github.com/isetbio/isetbio.git`
+ISETBio can be downloaded using: `git clone https://github.com/isetbio/isetbio.git`
 
-NOTE: ISET3d will not run when both are on your path. You can determine which is on your path using the ISET3d routine _ieCamOrBio_.
+**NOTE** ISET3d will not run when both are on your path. You can determine which is on your path using the ISET3d routine _ieCamOrBio_.
 
 ### Making use of GPU Support
 
