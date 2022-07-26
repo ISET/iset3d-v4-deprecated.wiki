@@ -10,8 +10,14 @@ To do this, we have undertaken the following:
     * replace the "guts" of piRender and its calls to piRunCommand with a .render() function
     * (separately) wrap appropriate paths with dockerWrapper.pathToLinux() for the Windows case.
     * Various not-quite-documented ways for generating a Docker image that can be accessed remotely.
+*   Built images for pascal, tesla, volta, and ampere.
 
 ISSUES:
 
 *   Probably quite a few rough-edges
 *   pbrt-v4-gpu in our docker image is very brittle when it comes to updating any nvidia software (ouch!)
+*   Matlab uses rsync to push the recipe & supporting files to the server. It relies on having a path
+    such as ~/iset/iset3d-v4, available and writable. If you get a permission error it might be because
+    the Docker daemon created the needed directory as root, so you'll need to chown it to yourself.
+*   Requires wsl2 on Windows -- This seems reasonable since the Docker image is built for Linux and
+    Docker on Windows runs a lot better with wsl2. Really we mostly just need rsync for the Matlab portion.
