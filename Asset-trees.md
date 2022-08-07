@@ -5,6 +5,7 @@ The tree representing a scene has four types of nodes (see piAssetCreate).  The 
 
 * **object** - Represents the data in a shape, such as a car
 * **branch** - Represents the transforms that will be applied to everything below this node
+* **instance** - Represents a copy of an object shape, but with different position, scale, ...
 
 We also include two special types of nodes
 
