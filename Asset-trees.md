@@ -39,27 +39,39 @@ We illustrate examples of [asset trees in this page](Asset_tree_examples).
 
 Nodes in the tree have names. ISET3d uses a naming convention for the nodes.
 
-A **branch node** that contains the transforms will have a name like this
+A **branch node** that contains the transforms will have a name that ends with a '_B'
 
     XXXXID_nodeName_B
 
-The name has four digits (e.g., 0031) followed by the string 'ID'.  The four digits are the node number in the @tree. 
+The name has four digits (e.g., 0031) followed by the string 'ID'.  The four digits are the node number in the @tree. These branch nodes represent information about the geometry of the objects and lights below the node in the tree.
 
-Following the underscore, the nodeName tells us something about the object that is the target of the transforms. The '_B' at the end indicates that this is a branch node, not a leaf of the tree (object node).  The redundancy encoded in the naming makes our lives as programmers simpler, though it is not something we are proud of.
+The nodeName itself can be quite complex, depending on the set of assets in the scene.
 
-**Object nodes** represent the shapes and materials. They are the leafs of the tree. They have this format
+**Object nodes** represent the shapes and materials. They are the leafs of the tree. The nodeName ends with a '_O'.
 
-    XXXXID_YYY_nodeName_O
+    XXXXID_nodeName_O
 
-The four digits and 'ID' are the same as for branches. The object nodes have an extra three-digit number (YYY) that describes how this shape might be part of a bigger object. For example, a branch might contain several objects that are all part of a car (tire, windshield, trunk ...).  The **YYY_nodeName** part of the name might look like this
+Again, the four digits and 'ID' are the the node number in the @tree. The nodeName usually has at least one, and sometimes several, extra three-digit number (_YYY_) that describe how this object might be part of a bigger object. For example, a branch might contain several objects that are all part of a car (tire, windshield, trunk ...).  The **YYY_nodeName** part of the name might look like this
 
     001_fordCar, 002_fordCar, 003_fordCar ...
 
-Each one of these might have its own individual branch, 001_fordCar_B.  In addition there could well be a **branch node** that applies to all of these different objects. It would likely have the name XXXXID_fordCar_B.  
+Each of these car components may be on its own branch (e.g., below 001_fordCar_B). In addition there could well be a **branch node** that applies to all of these different objects and thus applies to all of the components. Such a branch node might have a name such as 1234D_wholeFordCar_B.
 
-Once you read assets into an ISET3d @recipe, it is possible to rename the object nodes.  You must preserve the ID, but you can change the (YYY_nodeName) part to be anything.
+There are additional reasons why a three-digit number is sometimes inserted into the nodeName.  In the case that we have multiple instances of the same object (i.e., copies of the object) we distinguish the instances by inserting an additional 3-digit number, so the nodeName part alone might be
 
-Lights and marker nodes are also leaves of the tree.  
+   001_001_fordCar
+
+In addition, when the object shape is defined by a mesh ply-file, we may have another number corresponding to the mesh file name.  Here is a particularly complicated entire nodeName.
+
+   0015ID_004_001_ChessSet_mesh_00004_O
+
+To help find specific nodes, we use the method piAssetSearch.  For example, in a typical scene that includes the Stanford Bunny, the object node may have different ID and other indices.  But we can find all the object nodes with bunny in the name this way:
+
+    bunnyID = piAssetSearch(thisR,'object name','bunny');
+
+Also, once you read assets into an ISET3d @recipe, it is possible to rename the object nodes.  You must preserve the ID, but you can change the *nodeName* part to be anything.  We don't do this much, but we do search on the key part of the nodeName quite a bit.
+
+**Lights** and **marker** nodes are also leaves of the tree.  
 
 ## Node structs
 
@@ -100,6 +112,21 @@ ans =
 
 >> 
 ```
+
+### The light node
+
+Lights can be quite complex (see piLightCreate).  A light node, that stores the light struct defining the light proroperties, is created this way.
+
+>> piAssetCreate('type','light')
+
+ans = 
+
+  struct with fields:
+
+    type: 'light'
+    name: 'light'
+    lght: []
+
 
 ## The marker node
 
