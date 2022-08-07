@@ -60,11 +60,11 @@ Each of these car components may be on its own branch (e.g., below 001_fordCar_B
 
 There are additional reasons why a three-digit number is sometimes inserted into the nodeName.  In the case that we have multiple instances of the same object (i.e., copies of the object) we distinguish the instances by inserting an additional 3-digit number, so the nodeName part alone might be
 
-   001_001_fordCar
+    001_001_fordCar
 
 In addition, when the object shape is defined by a mesh ply-file, we may have another number corresponding to the mesh file name.  Here is a particularly complicated entire nodeName.
 
-   0015ID_004_001_ChessSet_mesh_00004_O
+    0015ID_004_001_ChessSet_mesh_00004_O
 
 To help find specific nodes, we use the method piAssetSearch.  For example, in a typical scene that includes the Stanford Bunny, the object node may have different ID and other indices.  But we can find all the object nodes with bunny in the name this way:
 
@@ -72,7 +72,9 @@ To help find specific nodes, we use the method piAssetSearch.  For example, in a
 
 Also, once you read assets into an ISET3d @recipe, it is possible to rename the object nodes.  You must preserve the ID, but you can change the *nodeName* part to be anything.  We don't do this much, but we do search on the key part of the nodeName quite a bit.
 
-**Lights** and **marker** nodes are also leaves of the tree.  
+**Instances** These are copies of a shape that is defined by a defined **object**.  The position and size of each instsance can differ, so that the same car might appear in three different places with different orientations.  
+
+**Lights** and **marker** nodes are leaves of the tree.  The lights are, well, lights.  The marker nodes are used to denote certain positions that we may want to use for placing cameras or other objects.
 
 ## Node structs
 
