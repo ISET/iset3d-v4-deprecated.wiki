@@ -16,7 +16,7 @@ To run remotely, we rsync the local directory to the user's account on Remote.  
 Individuals set default parameters for remote rendering using the Matlab 'pref' method. The defaults are stored in a Matlab preference variable 'docker'.  An example of the 'docker' remote rendering parameters for one user is:
 
 '''
-> getpref('docker')
+\>> getpref('docker')
 
 ans = 
 
