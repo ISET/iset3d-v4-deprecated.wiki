@@ -17,26 +17,29 @@ Individuals set default parameters for remote rendering using the Matlab 'pref' 
 
 '''
 
-\> getpref('docker')
+>> getpref('docker')
 
 ans = 
 
   struct with fields:
 
-          verbosity: 0
+          verbosity: 1
+           whichGPU: 0
+         remoteRoot: '/home/wandell'
          remoteUser: 'wandell'
        gpuRendering: 1
      remoteImageTag: 'latest'
-           whichGPU: 0
-          localRoot: '/mnt/c'
-         remoteRoot: '/home/wandell'
+          localRoot: ''
         localRender: 0
       localImageTag: 'latest'
       remoteMachine: 'muxreconrt.stanford.edu'
-        remoteImage: ''
+        remoteImage: 'digitalprodev/pbrt-v4-gpu-ampere-mux:latest'
       renderContext: 'remote-mux'
+       renderString: ''
          localImage: ''
-    localVolumePath: '/Users/wandell/Documents/MATLAB/iset3d-v4/local/'
+     defaultContext: 'default'
+    localVolumePath: '/iset/iset3d-v4/local/'
+
 '''
 
 These parameters answer the questions about how to execute on Remote.  The parameters include the user's account, the user's home directory, and the name of the machine.  The @dockerWrapper class already contains the names of the relevant docker images on Remote, so these are not stored explicitly in the prefs.  There is a slot for the remoteImage, however, for special cases.
