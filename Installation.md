@@ -22,7 +22,7 @@ ISETCam can be downloaded using: `git clone http://github.com/ISET/isetcam.git`
 
 ISETBio can be downloaded using: `git clone https://github.com/isetbio/isetbio.git`
 
-**NOTE:** ISET3d will not run when both are on your path. You can determine which is on your path using the ISET3d routine _piCamBio_, which returns true for ISETCam and false for ISETBio.
+**NOTE:** ISET3d will not run when both ISETCam and ISETBio are on your path. You can determine which is on your path using the ISET3d routine _piCamBio_, which returns true for ISETCam and false for ISETBio.
 
 ### Making use of GPU Support
 
