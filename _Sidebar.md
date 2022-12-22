@@ -8,7 +8,7 @@
   * [Position/motion](Camera-position)
   * [Lens](Camera-lens)
   * [Light field](Camera-lightfield)
-  * [Human eye](Human eye)
+  * [Human eye](Human-eye)
 * [Assets](Assets)
   * [Asset trees](Asset-trees)
   * [Asset transforms](Asset-transforms)
