@@ -7,7 +7,7 @@ We can simulate light field cameras based on a microlens array with multiple pix
 
 ***
 
-Note: We updated the methods for combining a lens with a microlens array.  It now relies on this function.  How to set this up is described in the light field script t_cameraLightField (not the video) above.
+**Note**: We updated the methods for combining a lens with a microlens array.  It now relies on this function.  How to set this up is described in the light field script t_cameraLightField (not the video) above.
 
 ```
 [combinedLensFile, info] = piMicrolensInsert(uLens,iLens,...
