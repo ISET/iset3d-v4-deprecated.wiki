@@ -75,7 +75,11 @@ wandell % ssh-copy-id wandell@<remote-machine-name-here>
 
 **Windows Note:** There isn't a simple ssh-copy-id on Windows, so something like this might be needed:
 
-cat ~/.ssh/id_rsa.pub | ssh user@123.45.67.89 "cat >> ~/.ssh/authorized_keys" where user is your username (sometimes "root", or whatever you may have set up), and replace 123.45.67.89 with your machine / host / VPS's IP address.
+```
+cat ~/.ssh/id_rsa.pub | ssh user@123.45.67.89 "cat >> ~/.ssh/authorized_keys" 
+```
+
+where user is your username (sometimes "root", or whatever you may have set up), and replace 123.45.67.89 with your machine / host / VPS's IP address.
 
 If the directory .ssh is not yet created on the host machine, use this small variation:
 cat ~/.ssh/id_rsa.pub | ssh user@123.45.56.78 "mkdir ~/.ssh; cat >> ~/.ssh/authorized_keys"
