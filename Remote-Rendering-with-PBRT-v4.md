@@ -38,7 +38,7 @@ ans =
          localImage: ''
      defaultContext: 'default'
     localVolumePath: '/iset/iset3d-v4/local/'
-'''
+```
 
 These parameters answer the questions about how to execute on Remote.  The parameters include the user's account, the user's home directory, and the name of the machine.  The @dockerWrapper class already contains the names of the relevant docker images on Remote, so these are not stored explicitly in the prefs.  There is a slot for the remoteImage, however, for special cases.
 
