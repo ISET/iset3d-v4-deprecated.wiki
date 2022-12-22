@@ -7,7 +7,15 @@ We can simulate light field cameras based on a microlens array with multiple pix
 
 ***
 
-## The microlens docker tool
+## Combining a lens and microlens array
+
+```
+[combinedLensFile, info] = piMicrolensInsert(uLens,iLens,...
+    'n microlens',nMicrolens, 'offset method','linear', ...
+    'max offset',maxMLXY);
+```
+
+## The microlens docker tool (Superseded, though it still runs)
 
 We convert a normal lens file into a microlens file using the lenstool inside of the docker container.
 
