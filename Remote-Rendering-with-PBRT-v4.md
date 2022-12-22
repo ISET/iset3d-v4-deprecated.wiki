@@ -51,7 +51,7 @@ The @dockerWrapper methods reads these parameters from the Matlab preference set
 On your local computer, you need to be able to issue the command 
 
 ```
-ssh <username>@<machinename> 
+ssh <username>@<remote-machine-name-here>
 ```
 
 and get logged in to <machinename> without being asked for a password. ISET3d uses the ssh to connect you to the server for rsync of data files and for running the Docker with PBRT.
@@ -80,7 +80,12 @@ cat ~/.ssh/id_rsa.pub | ssh user@123.45.67.89 "cat >> ~/.ssh/authorized_keys" wh
 If the directory .ssh is not yet created on the host machine, use this small variation:
 cat ~/.ssh/id_rsa.pub | ssh user@123.45.56.78 "mkdir ~/.ssh; cat >> ~/.ssh/authorized_keys"
 
-You will be asked for a password for that machine.  Ask Brian/Zheng/Dave for the machines we use.
+## Set up on the remote machine
+
+* You will need an account (with a password) on the remote machine.  Ask Doug/Dave/Brian for the machines we use at Vistalab.
+* You will need to have a directory tree set up for ISET3d in your account on the remote machine
+    * The path to that directory is stored in Matlab prefs
+    * The directories need to be writable and owned by the user
 
 ## Useful commands
 
