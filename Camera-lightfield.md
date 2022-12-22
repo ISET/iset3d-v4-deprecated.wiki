@@ -3,7 +3,7 @@
 * [**t_cameraLightField.mlx**](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/camera/t_cameraLightField.html) - Illustrates how to build a light field camera with microlenses.
 * [**Lightfield Tutorial Video**](https://youtu.be/4kVZOgUorRg) - A video walkthrough of the Lightfield Tutorial.
 
-We can simulate light field cameras based on a microlens array with multiple pixels behind each microlens.  This relies on the omni camera model and special tools for adding a microlens array to the lens model.
+We can simulate light field cameras based on a microlens array with multiple pixels behind each microlens.  This relies on the omni camera model and special tools for combining a microlens array to the lens model.
 
 ***
 
@@ -14,4 +14,10 @@ We can simulate light field cameras based on a microlens array with multiple pix
     'n microlens',nMicrolens, 'offset method','linear', ...
     'max offset',maxMLXY);
 ```
+
+The new methods allow us to create arrays that are shifted with respect to the pixel center, and that are displaced a few microns (or more) from the sensor itself.  There are only a few methods now, but we intend to implement additional methods that start with the chief ray angle to define the shift.  This is possible.
+
+Have a look at the scripts s_sensorDPAFOffset.m and s_sensorDPAFMicrolens.m, s_sensorDPAF.m for more (overlapping) examples.
+
+
 
