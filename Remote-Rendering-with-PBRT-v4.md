@@ -48,15 +48,15 @@ The @dockerWrapper methods reads these parameters from the Matlab preference set
 
 ## Setting up the ssh key
 
-You need to be able to issue the command 
+On your local computer, you need to be able to issue the command 
 
 ```
 ssh <username>@<machinename> 
 ```
 
-and not get asked for a password. The ssh connects to the Docker daemon on the server and for the rsync of data files.
+and get logged in to <machinename> without being asked for a password. ISET3d uses the ssh to connect you to the server for rsync of data files and for running the Docker with PBRT.
 
-Many people who connect using ssh already have the first element of this - just a key.  So you don't need to do this, but in this example we did it told ssh-keygen not to overwrite what was there.
+Many people who connect using ssh already have the first element of this - just a key.  So you don't need to do this, but in this example we did it told ssh-keygen not to overwrite what was there.  It is important that if you are asked for a password, just hit enter without a password.  If you enter a password, you will defeat the purpose.
 
 ```
 wandell % ssh-keygen 
