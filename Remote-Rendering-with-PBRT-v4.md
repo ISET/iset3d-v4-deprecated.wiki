@@ -54,7 +54,9 @@ ssh <username>@<remote-machine-name-here>
 
 and get logged in to <machinename> without being asked for a password. ISET3d uses the ssh to connect you to the server for rsync of data files and for running the Docker with PBRT.
 
-Many people who connect using ssh already have the first element of this - just a key.  So you don't need to do this, but in this example we did it told ssh-keygen not to overwrite what was there.  It is important that if you are asked for a password, just hit enter without a password.  If you enter a password, you will defeat the purpose.
+Many people who connect using ssh already have the first element of this - just a key.  In that case you don't need to do this step. But if not, then you should generate a key.
+
+In this example we assume you do not have a key on your local computer, and we invoke ssh-keygen.  Important:  we do not to overwrite what might already be there.  Also important: if you are asked for a password, just hit enter and DO NOT enter a password.  If you enter a password, you will defeat the purpose.
 
 ```
 wandell % ssh-keygen 
