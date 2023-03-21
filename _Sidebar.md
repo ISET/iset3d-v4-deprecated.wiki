@@ -39,6 +39,7 @@
 * [Web page with specific V4 changes](pbrt-v4-Resources)
 * [Remote Rendering with PBRT-v4](Remote-Rendering-with-PBRT-v4)
   * [Dockerized PBRT as a Service](Dockerized-PBRT-as-a-Service)
+  * [Using Remote Resources] Using your Server for materials and geometry.
   * [Building a pbrt v4 Docker Image for your GPU Architecture](Building-a-pbrt-v4-Docker-Image-for-your-GPU-Architecture)
 * [Validation script](Validation-Script)
 
