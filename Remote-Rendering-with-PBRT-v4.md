@@ -11,9 +11,9 @@ To run remotely, we rsync the local directory to the user's account on Remote.  
 *   The user needs to be part of the docker group on Remote,
 *   The @dockerWrapper method must specify the PBRT Docker images installed on Remote.
 
-## Storing the remote rendering parameters
+## Saving the remote rendering parameters
 
-Individuals set default parameters for remote rendering using the Matlab 'pref' method. The defaults are stored in a Matlab preference variable 'docker'.  An example of the 'docker' remote rendering parameters for one user is:
+Individuals save their default parameters for remote rendering using the Matlab 'pref' method. The defaults are stored in a Matlab preference variable named 'docker'.  An example of the 'docker' remote rendering parameters for one user is:
 
 ```
 >> getpref('docker')
