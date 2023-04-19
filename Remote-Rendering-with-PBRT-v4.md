@@ -101,6 +101,7 @@ The @dockerWrapper method creates a default rendering context for each remote ma
 ```
 thisD = dockerWrapper;
 thisD.getRenderContext('orange');  % or mux
+```
 
 ## Useful commands
 
