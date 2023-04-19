@@ -102,6 +102,13 @@ The @dockerWrapper method creates a default rendering context for each remote ma
 thisD = dockerWrapper;
 thisD.getRenderContext('orange');  % or mux
 ```
+## Resetting the dockerWrapper
+
+Sometimes docker communications get tangled and you need to reset. You can use the class-level command to clean up the current remote docker context.
+```
+dockerWrapper.reset();
+```
+
 
 ## Useful commands
 
@@ -118,19 +125,12 @@ To keep track of things on a remote server:
 `ssh <remote-user>:<remote-server>`
 `nvidia-smi -l`
 
-Once you've created a dockerWrapper object, you can use its gpuStatus() method to check the status of the remote GPU:
+Once you've created a dockerWrapper object, you can use the gpuStatus() method to check the status of the remote GPU:
 ```
 % For Example:
-renderPrefs = getpref('docker','renderString', {'gpuRendering', false});
-ourDocker = dockerWrapper(renderPrefs{:});
-[status, result] = ourDocker.gpuStatus();
+thisD = dockerWrapper;
+[status, result] = thisD.gpuStatus();
 ```
-
-There is also a class-level command to clean up the current remote docker context. You'll need to run it before changing your renderString preferences:
-```
-dockerWrapper.reset();
-```
-ISET3d-v4 will try and find the right docker container to use for piRender and dockerWrapper.render, but in case you need to find one yourself:
 
 ## Docker images for pbrt with GPU support:
 
