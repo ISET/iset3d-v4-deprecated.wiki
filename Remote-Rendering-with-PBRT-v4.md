@@ -22,22 +22,21 @@ ans =
 
   struct with fields:
 
-          verbosity: 1
-           whichGPU: 0
-         remoteRoot: '/home/wandell'
-         remoteUser: 'wandell'
        gpuRendering: 1
-     remoteImageTag: 'latest'
-          localRoot: ''
         localRender: 0
-      localImageTag: 'latest'
-      remoteMachine: 'muxreconrt.stanford.edu'
-        remoteImage: 'digitalprodev/pbrt-v4-gpu-ampere-mux:latest'
+    remoteResources: 1
       renderContext: 'remote-mux'
-       renderString: ''
-         localImage: ''
+      remoteMachine: 'muxreconrt.stanford.edu'
+        remoteImage: 'digitalprodev/pbrt-v4-gpu-ampere-mux'
+           whichGPU: 0
+          verbosity: 1
      defaultContext: 'default'
-    localVolumePath: '/iset/iset3d-v4/local/'
+         localImage: ''
+         remoteUser: ''
+         remoteRoot: '~'
+    localVolumePath: '/Users/wandell/Documents/MATLAB/iset3d-v4/local'
+          localRoot: ''
+
 ```
 
 These parameters answer the questions about how to execute on Remote.  The parameters include the user's account, the user's home directory, and the name of the machine.  The @dockerWrapper class already contains the names of the relevant docker images on Remote, so these are not stored explicitly in the prefs.  There is a slot for the remoteImage, however, for special cases.
@@ -92,6 +91,16 @@ cat ~/.ssh/id_rsa.pub | ssh user@123.45.56.78 "mkdir ~/.ssh; cat >> ~/.ssh/autho
 * You will need to have a directory tree set up for ISET3d in your account on the remote machine
     * The path to that directory is stored in Matlab prefs
     * The directories need to be writable and owned by the user
+
+## Setting a render context
+
+A context defines the connection parameters and authentication credentials for a Docker host. It is a way to manage multiple Docker environments from a single terminal session. By creating and switching between contexts, we can work with different Docker environments (at vistalab, for example, on mux and orange).
+
+The @dockerWrapper method creates a default rendering context for each remote machine.  If you have a context failure when rendering, this can create the appropriate context using the command
+
+```
+thisD = dockerWrapper;
+thisD.getRenderContext('orange');  % or mux
 
 ## Useful commands
 
