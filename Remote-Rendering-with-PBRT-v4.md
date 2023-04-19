@@ -43,7 +43,7 @@ These parameters answer the questions about how to execute on Remote.  The param
 
 The @dockerWrapper methods reads these parameters from the Matlab preference setting, which is stored across sessions, when @dockerWrapper creates an instance.
 
-## Setting up the ssh key
+## Communicating with the remote computer: Setting up the ssh key
 
 On your local computer, you need to be able to issue the command 
 
@@ -85,16 +85,16 @@ If the directory .ssh is not yet created on the host machine, use this small var
 cat ~/.ssh/id_rsa.pub | ssh user@123.45.56.78 "mkdir ~/.ssh; cat >> ~/.ssh/authorized_keys"
 ```
 
-## Set up on the remote machine
+## Requirements on the remote machine
 
 * You will need an account (with a password) on the remote machine.  Ask Doug/Dave/Brian for the machines we use at Vistalab.
 * You will need to have a directory tree set up for ISET3d in your account on the remote machine
     * The path to that directory is stored in Matlab prefs
     * The directories need to be writable and owned by the user
 
-## Setting a render context
+## The Docker context for rendering
 
-A context defines the connection parameters and authentication credentials for a Docker host. It is a way to manage multiple Docker environments from a single terminal session. By creating and switching between contexts, we can work with different Docker environments (at vistalab, for example, on mux and orange).
+A docker context defines the connection parameters and authentication credentials for a Docker host. It is a way to manage multiple Docker environments from a single terminal session. By creating and switching between contexts, we can work with different Docker environments (at vistalab, for example, on mux and orange).
 
 The @dockerWrapper method creates a default rendering context for each remote machine.  If you have a context failure when rendering, this can create the appropriate context using the command
 
