@@ -33,7 +33,7 @@ ans =
      defaultContext: 'default'
          localImage: ''
          remoteUser: ''
-         remoteRoot: '~'
+         remoteRoot: '/home/wandell'
     localVolumePath: '/Users/wandell/Documents/MATLAB/iset3d-v4/local'
           localRoot: ''
 
