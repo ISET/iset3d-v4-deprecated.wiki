@@ -2,14 +2,16 @@ This page explains how to configure ISET3d-V4 for remote execution. The reason f
 
 ## Overview
 
-Rendering with ISET3d normally operates by reading a base PBRT scene file into a Matlab recipe, editing the recipe, and then writing out a modified version of the base scene into ISET3d/local.  When running locally, a Docker container mounts the local data and executes PBRT, and writes out the result in the local directory.
+Basic rendering with ISET3d operates by reading a base PBRT scene file into a Matlab recipe, editing the recipe, and then writing out a modified version of the base scene into ISET3d/local.  When running on a local machine, say called Local, a Docker container mounts the local data and executes PBRT, and writes out the result in the local directory.
 
-To run remotely, we rsync the local directory to the user's account on Remote.  The relevant Docker image on Remote mounts this directory and executes.  We then rsync the result back to the local directory on Local. For remote rendering to work requires several permissions.
+At Vistalab, since the release of PBRT V4, we frequently run remotely on machines with installed NVidia GPUs. The basic method for running remotely, say on a machine called Remote, is to use rsync to place the files on Local to the user's account on Remote. We then invoke a Docker image on Remote that mounts the Remote directory and executes PBRT.  Finally, we invoke rsync again to return the rendered files (EXR) to Local. We control the process - including rsync and the Docker containers on Remote - through an ISET3d class, @dockerWrapper.
 
-*   The user account information must be specified,
+This method requires that several permissions be established.
+
+*   The user account on Remote must be specified,
 *   The user needs key-validated ssh access from Local to Remote (see how-to below),
 *   The user needs to be part of the docker group on Remote,
-*   The @dockerWrapper method must specify the PBRT Docker images installed on Remote.
+*   The @dockerWrapper method parameters must specify the user information and PBRT Docker images on Remote.
 
 ## Saving the remote rendering parameters
 
