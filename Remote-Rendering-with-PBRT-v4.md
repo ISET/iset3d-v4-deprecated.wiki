@@ -4,7 +4,7 @@ This page explains how to configure ISET3d-V4 for remote execution. The reason f
 
 Basic rendering with ISET3d operates by reading a base PBRT scene file into a Matlab recipe, editing the recipe, and then writing out a modified version of the base scene into ISET3d/local.  When running on a local machine, say called Local, a Docker container mounts the local data and executes PBRT, and writes out the result in the local directory.
 
-At Vistalab, since the release of PBRT V4, we frequently run remotely on machines with installed NVidia GPUs. The basic method for running remotely, say on a machine called Remote, is to use rsync to place the files on Local to the user's account on Remote. We then invoke a Docker image on Remote that mounts the Remote directory and executes PBRT.  Finally, we invoke rsync again to return the rendered files (EXR) to Local. We control the process - including rsync and the Docker containers on Remote - through an ISET3d class, @dockerWrapper.
+At Vistalab, since the release of PBRT V4, we frequently run remotely on machines with installed Nvidia GPUs. The basic method for running remotely, say on a machine called Remote, is to use rsync to place the files on Local to the user's account on Remote. We then invoke a Docker image on Remote that mounts the Remote directory and executes PBRT.  Finally, we invoke rsync again to return the rendered files (EXR) to Local. We control the process - including rsync and the Docker containers on Remote - through an ISET3d class, @dockerWrapper.
 
 This method requires that several permissions be established.
 
@@ -12,6 +12,8 @@ This method requires that several permissions be established.
 *   The user needs key-validated ssh access from Local to Remote (see how-to below),
 *   The user needs to be part of the docker group on Remote,
 *   The @dockerWrapper method parameters must specify the user information and PBRT Docker images on Remote.
+
+Finally, we (Dave Cardinal) has recently implemented a more advanced version of the remote rendering that assumes that all of the key auxiliary files (meshes, skymaps, spds, lenses) are present in specific folders on Remote.  This further speeds rendering for complex scenes because these files do not need to be sync'd even once over the network.  Some of our scenes contain thousands of assets, and they are rendered only once, so the savings can be substantial.
 
 ## Saving the remote rendering parameters
 
@@ -34,7 +36,7 @@ ans =
           verbosity: 1
      defaultContext: 'default'
          localImage: ''
-         remoteUser: ''
+         remoteUser: 'wandell'
          remoteRoot: '/home/wandell'
     localVolumePath: '/Users/wandell/Documents/MATLAB/iset3d-v4/local'
           localRoot: ''
