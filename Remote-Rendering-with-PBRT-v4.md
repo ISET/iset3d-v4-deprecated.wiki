@@ -69,7 +69,7 @@ piWRS(thisR,'docker wrapper',thisD);  % Will run on 'orange'
 thisD.prefsave;                       % Save the configuration in Matlab prefs
 thisD.preset('mux');                  % Configure to run on 'mux'
 piWRS(thisR,'docker wrapper',thisD);  % Will run on 'mux'
-piWRS(thisR);                         % Will create a dockerWrapper read from saved prefs and run from 'orange'
+piWRS(thisR);                         % Create a dockerWrapper based on saved prefs ('orange')
 ```
 
 With this
