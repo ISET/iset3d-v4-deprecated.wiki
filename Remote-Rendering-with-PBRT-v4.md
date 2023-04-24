@@ -17,11 +17,22 @@ Finally, we (Dave Cardinal) has recently implemented a more advanced version of 
 
 ## Rendering remotely
 
-At Vistalab, we typically render remotely on either 'mux' or 'orange'.  In this section, we assume that you have accounts on one or both of those systems and the account is set up to have a directory tree that looks like this  `/home/wandell/iset/iset3d-v4/local`.  In that case, once you build a recipe (thisR), you will typically render the scene using `piWRS(thisR);`.  That command writes out the recipe in your local directory first, and then renders the recipe according to the rendering parameters you have set in your Matlab prefs under 'docker'.
+At Vistalab, we typically render remotely on either 'mux' or 'orange'.  In this section, we assume that you have accounts on one or both of those systems and the account is set up to have a directory tree that looks like this  
 
-## Saving the remote rendering parameters
+`/home/wandell/iset/iset3d-v4/local`.  
 
-Individuals save their default parameters for remote rendering using the Matlab 'pref' method. The defaults are stored in a Matlab preference variable named 'docker'.  An example of the 'docker' remote rendering parameters for one user is:
+In that case, once you build a recipe and render
+
+```
+thisR = piRecipeCreate('Chess Set');           % One of our default recipes
+scene = piWRS(thisR,'remote resources',true);  % Write, Render, and Show the scene
+```
+
+The parameters that specify how you render are stored in your Matlab prefs under 'docker'.  We explain those next.
+
+## Remote rendering parameters
+
+Individuals store their default parameters for remote rendering using the Matlab 'setpref' method. The ISET3d rendering defaults are stored in a Matlab preference variable named 'docker'.  The saved parameters answer the questions about where and how to render. An example of the rendering parameters for one user is:
 
 ```
 >> getpref('docker')
@@ -47,9 +58,16 @@ ans =
 
 ```
 
-These parameters answer the questions about how to execute on Remote.  The parameters include the user's account, the user's home directory, and the name of the machine.  The @dockerWrapper class already contains the names of the relevant docker images on Remote, so these are not stored explicitly in the prefs.  There is a slot for the remoteImage, however, for special cases.
+The parameters include the name of the machine, the user's account, and the user's home directory.  
 
-The @dockerWrapper methods reads these parameters from the Matlab preference setting, which is stored across sessions, when @dockerWrapper creates an instance.
+The rendering function piRender(), also called by piWRS(), reads these parameters by creating a @dockerWrapper.  This is a class that builds the strings used to run the appropriate Docker image on Remote, and on a specific GPU. Creating a @dockerWrapper instance initializes the class parameters from the Matlab preference setting.  At vistalab, you can also configure the preferences for 'mux' or 'orange' from the dockerWrapper.  If you alter the dockerWrapper variables, you can also save these in your Matlab prefs.  For example
+
+```
+thisD = dockerWrapper;    % Create an instance of a Docker wrapper
+thisD.preset('orange');   % Configure to run on 'orange'
+thisD.prefsave;           % Save the current configuration in Matlab prefs
+thisD.preset('mux');      % Configure to run on 'mux'
+```
 
 ## Communicating with the remote computer: Setting up the ssh key
 
