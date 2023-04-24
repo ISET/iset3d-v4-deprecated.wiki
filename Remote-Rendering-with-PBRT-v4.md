@@ -63,11 +63,16 @@ The parameters include the name of the machine, the user's account, and the user
 The rendering function piRender(), also called by piWRS(), reads these parameters by creating a @dockerWrapper.  This is a class that builds the strings used to run the appropriate Docker image on Remote, and on a specific GPU. Creating a @dockerWrapper instance initializes the class parameters from the Matlab preference setting.  At vistalab, you can also configure the preferences for 'mux' or 'orange' from the dockerWrapper.  If you alter the dockerWrapper variables, you can also save these in your Matlab prefs.  For example
 
 ```
-thisD = dockerWrapper;    % Create an instance of a Docker wrapper
-thisD.preset('orange');   % Configure to run on 'orange'
-thisD.prefsave;           % Save the current configuration in Matlab prefs
-thisD.preset('mux');      % Configure to run on 'mux'
+thisD = dockerWrapper;                % Create an instance of a Docker wrapper
+thisD.preset('orange');               % Configure parameters for 'orange'
+piWRS(thisR,'docker wrapper',thisD);  % Will run on 'orange'
+thisD.prefsave;                       % Save the configuration in Matlab prefs
+thisD.preset('mux');                  % Configure to run on 'mux'
+piWRS(thisR,'docker wrapper',thisD);  % Will run on 'mux'
+piWRS(thisR);                         % Will create a dockerWrapper read from saved prefs and run from 'orange'
 ```
+
+With this
 
 ## Communicating with the remote computer: Setting up the ssh key
 
