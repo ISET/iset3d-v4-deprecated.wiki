@@ -15,6 +15,10 @@ This method requires that several permissions be established.
 
 Finally, we (Dave Cardinal) has recently implemented a more advanced version of the remote rendering that assumes that all of the key auxiliary files (meshes, skymaps, spds, lenses) are present in specific folders on Remote.  This further speeds rendering for complex scenes because these files do not need to be sync'd even once over the network.  Some of our scenes contain thousands of assets, and they are rendered only once, so the savings can be substantial.
 
+## Rendering remotely
+
+At Vistalab, we typically render remotely on either 'mux' or 'orange'.  In this section, we assume that you have accounts on one or both of those systems and the account is set up to have a directory tree that looks like this  `/home/wandell/iset/iset3d-v4/local`.  In that case, once you build a recipe (thisR), you will typically render the scene using `piWRS(thisR);`.  That command writes out the recipe in your local directory first, and then renders the recipe according to the rendering parameters you have set in your Matlab prefs under 'docker'.
+
 ## Saving the remote rendering parameters
 
 Individuals save their default parameters for remote rendering using the Matlab 'pref' method. The defaults are stored in a Matlab preference variable named 'docker'.  An example of the 'docker' remote rendering parameters for one user is:
