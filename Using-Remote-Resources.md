@@ -8,6 +8,13 @@ By default, those scenes and other downloaded scenes, still have their textures,
 
 However, as geometry and texture files, along with other re-usable assets, have continued to grow in size, we have implemented a way to make use of a copy that already resides on the rendering server, instead of having to copy over a new one.
 
-To address that, we have added a new preference -- setpref('docker','remoteResources', true) that relies on those resources already being on the rendering server.
+To enable the use of remote resources, we have added 
+
+[TBD Best way to do this. Per dockerWrapper, or a pref?a new preference -- setpref('docker','remoteResources', true) that relies on those resources already being on the rendering server.]
+
+QUESTION: We copy local resources & add them to the /Resources on the server under what conditions?
+
+TODO: Clarify where and how to specify where Resources should be located on the rendering server
+
 
 There is also work on ISETAuto to build on this for Auto assets.
