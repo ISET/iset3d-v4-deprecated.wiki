@@ -17,17 +17,19 @@ We expect **ISET3d** and **ISETCam** will be toolboxes (libraries) on a user's M
 
 ## Workflow
 
+The typical workflow is to edit a recipe, and then invoke a series of functions - write, render, show. We invoked the series of functions so often that we now commonly use the function **piWRS(recipe)** to call the series of functions.
+
 The **ISET3d** function **piRead** reads a PBRT scene file, and parses the contents into a Matlab class we call a **recipe**.  The user can adjust the recipe properties using **recipe.set()** to specify how the scene will be rendered. This includes specifying the spatial resolution, number of rays per pixel, the multi-element optics, material properties, and the positions of objects. 
 
 When the user is finished editing the recipe, we use **piWrite** to create an updated version of the PBRT files.  By default, these are written out into the iset3d/local folder. 
 
 The **piRender** function calls a docker image to render the PBRT files. Rendering options include generating (a) the radiance or irradiance, (b) the depth map, and (c) pixel-by-pixel labels for the material or object.  Typically, we show the rendered data in an ISETCam (or ISETBio) window invoking sceneWindow() or a lens is specified, oiWindow().
 
-The series of functions - write, render, show - is invoked very frequently.  We often use the function **piWRS(recipe)** to call the series of functions.
-
 ## ISETCam/Bio integration
 
-When the recipe specifies pinhole optics, piRender returns the spectral radiance of a scene. If the recipe specifies a lens, the pRender output is the spectral irradiance at the surface of the sensor (aka film). The radiance and irradiance formats are those used by ISETBio and ISETCam (scene and optical image). 
+ISET3d works with both ISETCam and ISETBio.  Specifically, this means that it manages to render with pinhole, a realistic lens model (we call omni) from ISETCam, and a human eye model based on sceneEye in ISETBio.
+
+When the recipe specifies pinhole optics, piRender returns the spectral radiance of a scene. If the recipe specifies a lens, the pRender output is the spectral irradiance at the surface of the sensor (aka film or retina). The radiance and irradiance formats are those used by ISETBio and ISETCam (scene and optical image). 
 
 ## PBRT integration
 
