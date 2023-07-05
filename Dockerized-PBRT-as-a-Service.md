@@ -14,10 +14,13 @@ To do this, we have undertaken the following:
 
 ISSUES:
 
-*   Probably quite a few rough-edges
-*   pbrt-v4-gpu in our docker image is very brittle when it comes to updating any nvidia software (ouch!)
-*   Matlab uses rsync to push the recipe & supporting files to the server. It relies on having a path
+*   ISET3d uses rsync to push the recipe & supporting files to the server. It relies on having a path
     such as ~/iset/iset3d-v4, available and writable. If you get a permission error it might be because
     the Docker daemon created the needed directory as root, so you'll need to chown it to yourself.
+
+Windows-specific Note:
+
 *   Requires wsl2 on Windows -- This seems reasonable since the Docker image is built for Linux and
     Docker on Windows runs a lot better with wsl2. Really we mostly just need rsync for the Matlab portion.
+*   Requires that you have Linux VMs as the backend for Docker, and that you have Docker configured to use wsl2 (which it has been for a couple years 
+    by default, but hasn't always been).
