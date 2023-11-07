@@ -1,5 +1,5 @@
 
-**Beginning January 15, 2022, ISET3d development moved to PBRT Version 4 with GPU support**
+**ISET3d development is entirely based on PBRT Version 4, including GPU support**
 
 ***
 
