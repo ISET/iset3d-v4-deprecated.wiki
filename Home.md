@@ -1,5 +1,5 @@
 
-**ISET3d development is entirely based on PBRT Version 4, including GPU support**
+**ISET3d development is now entirely based on PBRT Version 4, including GPU support**
 
 ***
 
