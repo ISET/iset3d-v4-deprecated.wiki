@@ -54,10 +54,9 @@ git clone --recursive https://github.com/scienstanford/pbrt-v4
 
 This gets pretty tricky and isn't for the faint of heart.
 
-*   We've primarily tested with the 470.57 and 470.103  drivers for Linux from Nvidia with CUDA & CUDA toolkit 11.4
-*   We've also built from driver 510 with CUDA 11.6, but only on a dev machine.
+*   We've started with the 470.57 and 470.103 drivers for Linux from Nvidia with CUDA & CUDA toolkit 11.4
+*   But have now also run with driver 510 with CUDA 11.6, and driver 535.
 
-Some of those are not the current version, so you need to dig them up. 
 
 *   For the Nvidia drivers, you should be able to select them from the Software/Additional Drivers app of your Ubuntu distribution. If not, you'll need to download and install from the Nvidia site.
 *   CUDA 11.4 is not the current version any more. A newer version might work, but would require a newer driver, which causes other complications. You can find the archived version of CUDA 11.4.1 using:
