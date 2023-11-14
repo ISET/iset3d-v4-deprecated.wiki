@@ -68,7 +68,7 @@ At Vistalab we configure the preferences for 'mux' or 'orange' from the dockerWr
 
 ```
 thisD = dockerWrapper;                % Create an instance of a Docker wrapper
-thisD.preset('mux');                  % Configure parameters to render on 'mux'
+thisD.preset('remotemux');                  % Configure parameters to render on 'mux'
 piWRS(thisR,'docker wrapper',thisD);  % Renders on 'orange'
 thisD.prefsave;                       % Save the orange configuration as Matlab prefs
 thisD.preset('mux');                  % Configure to run on 'mux'
@@ -94,15 +94,17 @@ In this example we assume you do not have a key on your local computer, and we i
 ```
 wandell % ssh-keygen 
 Generating public/private rsa key pair.
-Enter file in which to save the key (/Users/wandell/.ssh/id_rsa): 
-/Users/wandell/.ssh/id_rsa already exists.
+Enter file in which to save the key (<user home directory>/.ssh/id_rsa): 
+
+If you get this message, just say no to over-writing:
+<user home directory>/.ssh/id_rsa already exists.
 Overwrite (y/n)? n
 ```
 
 Then we need to copy the key for the machine we use.
 
 ```
-wandell % ssh-copy-id wandell@<remote-machine-name-here>
+wandell % ssh-copy-id <username>@<remote-machine-name-here>
 ```
 **Note:** If you re-invoke ssh-keygen on your computer, you will need to re-do the ssh-copy-id for your remote machine. <br>
 
@@ -134,7 +136,7 @@ The @dockerWrapper method creates a default rendering context for each remote ma
 
 ```
 thisD = dockerWrapper;
-thisD.getRenderContext('orange');  % or mux
+thisD.getRenderContext('remote-orange');  % or mux
 ```
 ## Resetting the dockerWrapper
 
