@@ -1,10 +1,10 @@
-This page explains how to configure ISET3d-V4 for remote execution. The reason for remote execution is to provide access to faster hardware (e.g., Nvidia GPUs) on the remote machine. We refer to the user's machine as **Local** and the remote machine as **Remote**. 
+This page explains how to configure ISET3d (V4) for remote execution. The reason for remote execution is to provide access to faster hardware (e.g., Nvidia GPUs) on the remote machine. We refer to the user's machine as **Local** and the remote machine as **Remote**. 
 
 ## Overview
 
-Basic rendering with ISET3d begins by reading a base PBRT scene file into a Matlab recipe. We then edit the recipe and then write out the new PBRT scene into ISET3d/local.  When running on a local machine, say called Local, a Docker container mounts the local data and executes PBRT on the local directory. 
+Basic rendering with ISET3d begins by reading a base PBRT scene file into a Matlab recipe. We then edit the recipe and then write out the new PBRT scene into ISET3d/local (using piWrite(<recipe>) or piWRS(<recipe>).  When running on a local machine, say called Local, a Docker container mounts the local data and executes PBRT on the local directory. 
 
-Since the release of PBRT V4, we frequently render remotely on machines with installed Nvidia GPUs. To render remotely, say on a machine called Remote, we use rsync to copy the files on Local to the user's matched account on Remote. We then invoke a Docker image on Remote that runs PBRT.  Finally, we invoke rsync again to return the rendered files (EXR) to Local. We control the remote rendering - including rsync and the Docker containers - through the parameters in an ISET3d class, @dockerWrapper.
+Since the release of PBRT V4, we frequently render remotely on machines with installed Nvidia GPUs. To render remotely, say on a machine called Remote, ISET3d's dockerWrapper class rsync's (copies) the files on Local to the user's matched account on Remote. We then invoke a Docker image on Remote that runs PBRT (which image depends on the GPU architecture).  Finally, we invoke rsync again to return the rendered file (an EXR) to Local. We control the remote rendering - including rsync and the Docker containers - through the parameters in an ISET3d class, @dockerWrapper.
 
 The remote rendering method requires that several permissions be established.
 
@@ -17,18 +17,20 @@ Finally, we (Dave Cardinal) has recently implemented a version of the remote ren
 
 ## Rendering remotely
 
-At Vistalab, we render remotely on either 'mux' or 'orange'.  In this section, we assume that you have accounts on one or both of those systems. The account is set up to have a directory tree that looks like this  
+At Vistalab, we render remotely on either 'mux' or 'orange'.  They share the same resource files that they mount from our data store. In this section, we assume that you have accounts on one or both of those systems. The account is set up to have a directory tree that looks like this:  
 
-`/home/wandell/iset/iset3d-v4/local`.  
+`/home/<username>/iset/iset3d-v4/local`.  
 
-In that case, once you build a recipe and render
+NOTE: in case that folder tree doesn't get created, you may need to use ssh to login to Remote, and use mkdir to create it yourself.
+
+Then, you can create and render a sample recipe like this:
 
 ```
 thisR = piRecipeCreate('Chess Set');           % One of our default recipes
 scene = piWRS(thisR,'remote resources',true);  % Write, Render, and Show the scene
 ```
 
-The parameters that specify how you render are stored in your Matlab prefs under 'docker'.  We explain those next.
+The parameters that specify how your renders work are stored in your Matlab prefs under 'docker'.  We explain those next.
 
 ## Rendering parameters
 
@@ -45,15 +47,15 @@ ans =
         localRender: 0
     remoteResources: 1
       renderContext: 'remote-mux'
-      remoteMachine: 'muxreconrt.stanford.edu'
+      remoteMachine: 'mux.stanford.edu'
         remoteImage: 'digitalprodev/pbrt-v4-gpu-ampere-mux'
            whichGPU: 0
           verbosity: 1
      defaultContext: 'default'
          localImage: ''
-         remoteUser: 'wandell'
-         remoteRoot: '/home/wandell'
-    localVolumePath: '/Users/wandell/Documents/MATLAB/iset3d-v4/local'
+         remoteUser: '<username>'
+         remoteRoot: '/home/<username>'
+    localVolumePath: '/Users/<username>/Documents/MATLAB/iset3d-v4/local'
           localRoot: ''
 
 ```
@@ -66,7 +68,7 @@ At Vistalab we configure the preferences for 'mux' or 'orange' from the dockerWr
 
 ```
 thisD = dockerWrapper;                % Create an instance of a Docker wrapper
-thisD.preset('orange');               % Configure parameters to render on 'orange'
+thisD.preset('mux');                  % Configure parameters to render on 'mux'
 piWRS(thisR,'docker wrapper',thisD);  % Renders on 'orange'
 thisD.prefsave;                       % Save the orange configuration as Matlab prefs
 thisD.preset('mux');                  % Configure to run on 'mux'
