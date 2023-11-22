@@ -19,16 +19,13 @@ Finally, we (Dave Cardinal) has recently implemented a version of the remote ren
 
 At Vistalab, we render remotely on either 'mux' or 'orange'.  They share the same resource files that they mount from our data store. In this section, we assume that you have accounts on one or both of those systems. The account is set up to have a directory tree that looks like this:  
 
-`/home/<username>/iset/iset3d-v4/local`.  
+`/home/<username>/iset/iset3d-v4/local` if you are a researcher, or
+
+`/home/student/<username>/iset/iset3d-v4/local` if you are a student in a class.
+
 
 NOTE: in case that folder tree doesn't get created, you may need to use ssh to login to Remote, and use mkdir to create it yourself.
 
-Then, you can create and render a sample recipe like this:
-
-```
-thisR = piRecipeCreate('Chess Set');           % One of our default recipes
-scene = piWRS(thisR,'remote resources',true);  % Write, Render, and Show the scene
-```
 
 The parameters that specify how your renders work are stored in your Matlab prefs under 'docker'.  We explain those next.
 
@@ -54,10 +51,17 @@ ans =
      defaultContext: 'default'
          localImage: ''
          remoteUser: '<username>'
-         remoteRoot: '/home/<username>'
-    localVolumePath: '/Users/<username>/Documents/MATLAB/iset3d-v4/local'
+         remoteRoot: '/home/<username>' or '/home/student/<username>'
+    localVolumePath: <only if needed>
           localRoot: ''
 
+```
+
+Then, you can create and render a sample recipe like this:
+
+```
+thisR = piRecipeCreate('Chess Set');           % One of our default recipes
+scene = piWRS(thisR,'remote resources',true);  % Write, Render, and Show the scene
 ```
 
 The parameters include the name of the machine, the user's account, and the user's home directory. Which GPU is used, which Docker container, and other parameters can also be set.
