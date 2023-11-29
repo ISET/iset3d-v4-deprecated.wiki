@@ -10,8 +10,11 @@ The remote rendering method requires that several permissions be established.
 
 *   The user must have an account on Remote,
 *   The user needs key-validated ssh access from Local to Remote (see how-to below),
+    that means that you can ssh in without needing a password. If you have to type your password,
+    then key-based security isn't working, and docker won't  either
 *   The user needs to be part of the docker group on Remote,
 *   The @dockerWrapper method parameters must specify the user information and PBRT Docker images on Remote.
+*   You need a docker render context ('remote-mux') for students. (see how-to below to create)
 
 Finally, we (Dave Cardinal) has recently implemented a version of the remote rendering that assumes that all of the key rendering files (meshes, skymaps, spds, lenses) are already stored on Remote; only the specific scene files are generated locally. This speeds rendering for complex scenes because the auxiliary files do not need to be sync'd over the network. Many of our scenes contain a few thousand assets, so rendering with 'remote resources' is efficient.
 
@@ -19,9 +22,9 @@ Finally, we (Dave Cardinal) has recently implemented a version of the remote ren
 
 At Vistalab, we render remotely on either 'mux' or 'orange'.  They share the same resource files that they mount from our data store. In this section, we assume that you have accounts on one or both of those systems. The account is set up to have a directory tree that looks like this:  
 
-`/home/<username>/iset/iset3d-v4/local` if you are a researcher, or
+`/home/<your_username_here>/iset/iset3d-v4/local` if you are a researcher, or
 
-`/home/student/<username>/iset/iset3d-v4/local` if you are a student in a class.
+`/home/student/<your_username_here>/iset/iset3d-v4/local` if you are a student in a class.
 
 
 NOTE: in case that folder tree doesn't get created, you may need to use ssh to login to Remote, and use mkdir to create it yourself.
@@ -50,8 +53,8 @@ ans =
           verbosity: 1
      defaultContext: 'default'
          localImage: ''
-         remoteUser: '<username>'
-         remoteRoot: '/home/<username>' or '/home/student/<username>'
+         remoteUser: '<your_username_here>'
+         remoteRoot: '/home/<your_username_here>' or '/home/student/<your_username_here>'
     localVolumePath: <only if needed>
           localRoot: ''
 
@@ -73,8 +76,8 @@ At Vistalab we configure the preferences for 'mux' or 'orange' from the dockerWr
 ```
 thisD = dockerWrapper;                % Create an instance of a Docker wrapper
 thisD.preset('remotemux');                  % Configure parameters to render on 'mux'
-piWRS(thisR,'docker wrapper',thisD);  % Renders on 'orange'
-thisD.prefsave;                       % Save the orange configuration as Matlab prefs
+piWRS(thisR,'docker wrapper',thisD);  % Renders on 'mux'
+thisD.prefsave;                       % Save the mux configuration as Matlab prefs
 thisD.preset('mux');                  % Configure to run on 'mux'
 piWRS(thisR,'docker wrapper',thisD);  % Will render on 'mux'
 piWRS(thisR);                         % Will render based on saved prefs ('orange')
@@ -136,11 +139,11 @@ cat ~/.ssh/id_rsa.pub | ssh user@123.45.56.78 "mkdir ~/.ssh; cat >> ~/.ssh/autho
 
 A docker context defines the connection parameters and authentication credentials for a Docker host. It is a way to manage multiple Docker environments from a single terminal session. By creating and switching between contexts, we can work with different Docker environments (at vistalab, for example, on mux and orange).
 
-The @dockerWrapper method creates a default rendering context for each remote machine.  If you have a context failure when rendering, this can create the appropriate context using the command
+The @dockerWrapper method creates a default rendering context for each remote machine.  If you have a context failure when rendering, this can create the appropriate context using these commands:
 
 ```
 thisD = dockerWrapper;
-thisD.getRenderContext('remote-mux');  % or orange if you have access.
+thisD.getRenderContext('mux');  % or orange if you have access.
 ```
 ## Resetting the dockerWrapper
 
