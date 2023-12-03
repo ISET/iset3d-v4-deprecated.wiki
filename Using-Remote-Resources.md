@@ -1,12 +1,10 @@
-(currently in the dev branch)
 
-When rendering large scenes, the sheer size of the textures, materials, skymaps, and geometry files becomes large. If running a batch process on many scenes (like that needed for AI training or evaluation), the size is often prohibitive for client machines and for client/server bandwidth.
+For large scenes the resources, including textures, materials, skymaps, and geometry files, can be sizable. Repeatedly moving the resources from client to server is inefficient.  It is also unnecessary because these resources do not typically change between renders.
 
-Fortunately, the top-level .pbrt files needed for scenes (and for 'assets' that are structured like scenes) are very small, and can be part of the github repository and added to the Matlab path. For example, the scenes included with ISET3d are located in <ISET3d>/data/scenes. 
+Rather, what changes are the main .pbrt files (scene, geometry, and materials). These are files the files that change as we manipulate the recipe to change object positions, lighting, and material properties.
 
-By default, those scenes and other downloaded scenes, still have their textures, materials, skymap, and geometry files located in sub-directories underneath the main .pbrt file. When remote rendering, they are written by piWrite() to <ISET3d>/local, and then synced to the rendering server where the docker container runs pbrt on the full recipe.
+To avoid the excessive transfer of files, we implemented a system in which the resource files from most scenes are stored on the remote server. The specific resource files are specified by an include statement in one of the main files. The resources are kept in one of several subdirectories relative to the main files. During remote rendering, the main files are copied to the server. The resource files are expected to be on the remote computer in the appropriate subdirectories. The Docker container mounts the remote directories and executes pbrt on the main files.  The include statements bring in the resource files. Thus, we only copy the small set of main files to the server each time we render. We do not copy the resources because they are already there.
 
-However, as geometry and texture files, along with other re-usable assets, have continued to grow in size, we have implemented a way to make use of a copy that already resides on the rendering server, instead of having to copy over a new one.
+This means that the resources from many different scenes are stored in the remote server directories. There are many reusable assets on the remote machine.  (BW is worried about name overlaps between different scenes).
 
-To enable the use of remote resources, we have added a pref to dockerWrapper (remoteResources)
-
+A preference setting named remoteResources has been added to dockerWrapper to enable this functionality. This flag is true, by default.  The user can set the preference to false, and a user-specific preference for this flag can be stored in the Matlab setpref.
