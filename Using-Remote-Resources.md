@@ -1,5 +1,5 @@
 
-In ISET3d, we separate the files for a PBRT rendering into two types.  There are the main files that describe the scene, geometry of the assets, and the materials.  These files have .pbrt extensions.  Then there are resource files that describe the meshes of the assets, materials, and skymaps.
+In ISET3d, we separate the files for a PBRT rendering into two types.  There are the main files that describe the scene, geometrical assets, and materials.  These files have names such as kitchen.pbrt, kitchen_geometry.pbrt, and kitchen_materials.pbrt. These files usually have Include statement that refer to resource files.  These files describe the meshes, materials, and skymaps.
 
 Large scenes often have many sizable resource files (e.g., many cars, trees, roads). Scenes are typically rendered many times (say as we move the camera). The main PBRT files do change as we manipulate the ISET recipe to control object positions, camera position, lighting, and material properties. But the resource files do not typically change. Repeatedly copying the resources from client to server is slow. To avoid the repeated transfer of resource files, on first usage we store the resource file on the remote server. 
 
