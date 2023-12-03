@@ -1,5 +1,5 @@
 
-For large scenes the resources, including textures, materials, skymaps, and geometry files, can be sizable. Repeatedly moving the resources from client to server is inefficient.  It is also unnecessary because these resources do not typically change between renders.
+For large scenes the resources - including textures, materials, skymaps, and geometry files - can be sizable. Repeatedly moving the resources from client to server is inefficient.  It is also unnecessary because these resources do not typically change between renders.
 
 Rather, what changes are the main .pbrt files (scene, geometry, and materials). These are files the files that change as we manipulate the recipe to change object positions, lighting, and material properties.
 
