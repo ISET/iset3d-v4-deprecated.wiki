@@ -135,7 +135,9 @@ cat ~/.ssh/id_rsa.pub | ssh user@123.45.56.78 "mkdir ~/.ssh; cat >> ~/.ssh/autho
     * The path to that directory is stored in Matlab prefs
     * The directories need to be writable and owned by the user
 
-## The Docker context for rendering
+## Using Docker for rendering
+
+### Docker Context
 
 A docker context defines the connection parameters and authentication credentials for a Docker host. It is a way to manage multiple Docker environments from a single terminal session. By creating and switching between contexts, we can work with different Docker environments (at vistalab, for example, on mux and orange).
 
@@ -151,7 +153,9 @@ Sometimes docker communications get tangled and you need to reset. You can use t
 ```
 dockerWrapper.reset();
 ```
+### Docker on Windows note
 
+If you don't have wsl installed already, Docker installs a "mini" version of Linux, that doesn't include the commands needed by ISET3d. In that case you'll need to manually install a version of Ubuntu (trivial, from the Windows Store) and set the default wsl distro to Ubuntu.
 
 ## Useful commands
 
