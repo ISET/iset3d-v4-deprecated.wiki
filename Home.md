@@ -1,6 +1,7 @@
 
-**ISET3d development is now entirely based on PBRT Version 4, including GPU support**
-**January 10, 2025:  ISET3d is about to be replaced with ISET3d-tiny, a re-write.  Contact us if you are downloading this repository.**
+**ISET3d development is now entirely based on PBRT Version 4, including GPU support <br>
+January 10, 2025:  ISET3d is about to be replaced with [ISET3d-tiny](https://github.com/ISET/iset3d-tiny/wiki), a re-write.  Contact us if you are downloading this repository.
+**
 
 ***
 
