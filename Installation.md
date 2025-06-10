@@ -1,6 +1,6 @@
 ### Operating systems
 
-ISET3D-v4 has been tested on Ubuntu/Linux, MacOS, and Windows 10 and 11.  
+ISET3D-v4 has been tested on Ubuntu/Linux, and MacOS. With some work, it can be made to run under Windows WSL.  
 
 ### Required
 
