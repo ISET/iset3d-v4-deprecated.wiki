@@ -28,9 +28,9 @@ ISETBio can be downloaded using: `git clone https://github.com/isetbio/isetbio.g
 
 ISET3d-v4 can make use of PBRT-v4's GPU support under certain conditions:
 
-1. Our Docker containers only support Nvidia GPUs with Compute Capability 6.0 or higher (local or remote)
+1. Our Docker images only support Nvidia GPUs with Compute Capability 6.0 or higher (local or remote)
 
-2. You'll need to [have an ISET3d-v4 Docker image for your configuration](Docker-GPU)
+2. You'll need to [have an ISET3d-v4 Docker image for your configuration] (Docker-GPU)
 
 # Optional 
 
